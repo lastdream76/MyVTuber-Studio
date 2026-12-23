@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="MyVTuber Studio — PNGTuber, Bongo Cat, Virtual Camera" width="100%">
+  <img src="docs/banner.svg" alt="MyVTuber Studio — PNGTuber, Virtual Camera" width="100%">
 </p>
 
 <p align="center">
@@ -30,16 +30,15 @@ The studio includes one generated chibi. The mouth is closed on the left and ope
 | :---: | :---: |
 | <img src="assets/models/model3/idle.png" width="180" alt="Chibi idle"> | <img src="assets/models/model3/talking.png" width="180" alt="Chibi talking"> |
 
-### Studio modes
+### Features
 
-| VTuber Mode | Bongo Cat Mode |
-| --- | --- |
-| The mouth responds to voice volume. Smooth swaying and bouncing add movement. | Paws respond to selected keys and mouse clicks. Microphone response can be enabled at the same time. |
-| Use the built-in chibi or your own PNGs. | The original Model 1 character responds to input. Custom layers and motion settings are available. |
+The mouth responds to voice volume. Smooth swaying and bouncing add movement. Use the built-in chibi or your own PNGs.
 
-Both modes support live preview, character positioning and scaling, camera resolution and FPS settings. Switch modes without restarting.
+The studio supports live preview, character positioning and scaling, camera resolution and FPS settings.
 
-See the [model guide](docs/MODEL_GUIDE.md) for instructions on preparing your own PNGs and paw layers. The guide is in Russian.
+MyVTuber checks the latest published GitHub release at startup. You can disable this in **General** or check manually. When a newer version is found, the app offers to open its release page.
+
+See the [model guide](docs/MODEL_GUIDE.md) for instructions on preparing your own PNGs. The guide is in Russian.
 
 ### Installation on Windows
 
@@ -85,6 +84,15 @@ python -m unittest discover -s tests -v
 
 GitHub Actions also runs Windows tests. Testing the actual camera and microphone requires the corresponding devices.
 
+### Publishing a release
+
+Set the version in `core/version.py`, commit and push the changes, then push a matching tag such as `v1.0.0`. The Windows release workflow builds the installer and attaches it to a GitHub Release.
+
+```powershell
+git tag -a v1.0.0 -m "MyVTuber Studio 1.0.0"
+git push origin v1.0.0
+```
+
 ### License
 
 The [MIT-based terms](LICENSE) permit noncommercial use. Commercial rights are reserved (ARR). Monetized streams, paid productions, and other commercial use require written permission.
@@ -113,16 +121,15 @@ Unity Capture retains its MIT license. See [THIRD_PARTY_NOTICES.txt](camera_setu
 | :---: | :---: |
 | <img src="assets/models/model3/idle.png" width="180" alt="Чибик с закрытым ртом"> | <img src="assets/models/model3/talking.png" width="180" alt="Чибик с открытым ртом"> |
 
-### Режимы студии
+### Возможности
 
-| VTuber Mode | Bongo Cat Mode |
-| --- | --- |
-| Рот реагирует на громкость голоса. Плавное покачивание и подпрыгивание добавляют движение. | Лапы реагируют на выбранные клавиши и клики мыши. Реакцию на микрофон можно включить одновременно. |
-| Встроенный чибик или свои PNG. | Исходный персонаж Model 1 реагирует на ввод. Доступны свои слои и настройка движения. |
+Рот реагирует на громкость голоса. Плавное покачивание и подпрыгивание добавляют движение. Можно использовать встроенного чибика или свои PNG.
 
-В обоих режимах доступны предпросмотр, перемещение и масштабирование персонажа, настройка FPS и разрешения камеры. Переключение работает без перезапуска.
+Доступны предпросмотр, перемещение и масштабирование персонажа, настройка FPS и разрешения камеры.
 
-Как подготовить свои PNG и слои лап, описано в [руководстве по моделям](docs/MODEL_GUIDE.md).
+При запуске программа проверяет последний опубликованный релиз GitHub. Проверку можно отключить в **General** или запустить вручную. При обнаружении новой версии приложение предложит открыть страницу релиза.
+
+Как подготовить свои PNG, описано в [руководстве по моделям](docs/MODEL_GUIDE.md).
 
 ### Установка на Windows
 
@@ -167,6 +174,15 @@ python -m unittest discover -s tests -v
 ```
 
 GitHub Actions также запускает тесты на Windows. Проверка реальной камеры и микрофона требует соответствующих устройств.
+
+### Публикация релиза
+
+Укажи версию в `core/version.py`, отправь изменения и затем создай и отправь соответствующий тег, например `v1.0.0`. Workflow соберёт установщик и прикрепит его к GitHub Release.
+
+```powershell
+git tag -a v1.0.0 -m "MyVTuber Studio 1.0.0"
+git push origin v1.0.0
+```
 
 ### Лицензия
 

@@ -16,13 +16,11 @@ def self_test(root, report):
         animator = Animator()
         for name, (idle, talking) in MODELS.items():
             settings = dict(DEFAULTS, idle=idle, talking=talking, width=320, height=240)
-            keys = ("idle", "talking", "bongo_base", "bongo_talking", "left_paw", "right_paw")
+            keys = ("idle", "talking")
             animator.set_layers({key: load_png(root / settings[key]) for key in keys})
-            for mode in ("VTuber", "Bongo Cat"):
-                settings["mode"] = mode
-                frame = animator.render(settings, 0.1, True, True)
-                if frame.shape != (240, 320, 4):
-                    raise ValueError("Invalid frame")
+            frame = animator.render(settings, 0.1)
+            if frame.shape != (240, 320, 4):
+                raise ValueError("Invalid frame")
         result["ok"] = True
     except Exception as exc:
         result["error"] = str(exc)

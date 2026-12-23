@@ -18,8 +18,8 @@ class WindowTests(unittest.TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
 
-    def test_window_and_mode_switch(self):
-        settings = dict(DEFAULTS, mic_enabled=False, port=0, width=640, height=480)
+    def test_window_and_settings(self):
+        settings = dict(DEFAULTS, mic_enabled=False, check_updates=False, port=0, width=640, height=480)
         with patch("core.audio_detector.AudioDetector.devices", return_value=[(3, "Test mic")]), \
              patch.object(MainWindow, "persist"):
             window = MainWindow(ROOT, settings)
@@ -38,10 +38,9 @@ class WindowTests(unittest.TestCase):
                 self.assertEqual(window.model.currentText(), "Chibi")
                 self.assertEqual(settings["idle"], "assets/models/model3/idle.png")
                 self.assertEqual(settings["talking"], "assets/models/model3/talking.png")
-                window.mode.setCurrentText("Bongo Cat")
-                self.assertFalse(window.model.isEnabled())
+                settings["mic_enabled"] = False
                 window.tick()
-                self.assertEqual(settings["mode"], "Bongo Cat")
+                self.assertTrue(window.model.isEnabled())
                 window.move_character(0.1, -0.1)
                 self.assertAlmostEqual(settings["x"], 0.6)
                 window.mic_combo.setCurrentIndex(1)

@@ -1,16 +1,18 @@
 from pathlib import Path
 
 import numpy as np
-from PySide6.QtCore import QTimer, Qt
+from PySide6.QtCore import QTimer, Qt, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox, QDoubleSpinBox,
-    QFileDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMainWindow,
+    QFileDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QMainWindow,
     QMessageBox, QPushButton, QScrollArea, QStackedWidget, QVBoxLayout, QWidget)
 
 from core.animation import Animator, load_png
 from core.audio_detector import AudioDetector
-from core.input_state import InputState, parse_keys
 from core.render_worker import RenderWorker
 from core.settings import MODELS, asset_path, save_settings
+from core.update_checker import UpdateChecker
+from core.version import REPOSITORY, VERSION
 from core.virtual_camera import FrameStore, TransparentOutput, VirtualCamera
 from ui.character_view import CharacterView
 
@@ -44,7 +46,8 @@ class MainWindow(QMainWindow):
         self.setStyleSheet(STYLE)
         self.anim = Animator()
         self.audio = AudioDetector()
-        self.inputs = InputState()
+        self.update_checker = UpdateChecker()
+        self.manual_update_check = False
         self.store = FrameStore()
         self.renderer = RenderWorker(self.anim, self.store)
         self.last_frame = None
@@ -54,19 +57,19 @@ class MainWindow(QMainWindow):
         self.audio_active = False
         self.audio_error_seen = ""
         self.camera_error_seen = ""
-        self.keys = ((), ())
         self.file_buttons = {}
         self.save_timer = QTimer(self)
         self.save_timer.setSingleShot(True)
         self.save_timer.timeout.connect(self.persist)
         self.build_ui()
         self.load_layers()
-        self.update_keys()
         self.update_audio()
         self.renderer.start()
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.tick)
         self.timer.start(round(1000 / self.s["fps"]))
+        if self.s["check_updates"]:
+            QTimer.singleShot(0, self.start_update_check)
 
     def build_ui(self):
         root = QWidget()
@@ -78,22 +81,15 @@ class MainWindow(QMainWindow):
         title.setObjectName("title")
         header.addWidget(title)
         header.addStretch()
-        header.addWidget(QLabel("Character mode"))
-        self.mode = QComboBox()
-        self.mode.addItems(["VTuber", "Bongo Cat"])
-        self.mode.setCurrentText(self.s["mode"])
-        header.addWidget(self.mode)
         header.addWidget(QLabel("VTuber model"))
         self.model = QComboBox()
         self.model.addItems([*MODELS, "Custom"])
         self.model.model().item(len(MODELS)).setEnabled(False)
         self.sync_model()
-        self.model.setEnabled(self.s["mode"] == "VTuber")
-        self.model.setToolTip("Choose a VTuber PNG pair. Bongo Cat uses its own layers.")
+        self.model.setToolTip("Choose the built-in character or load your own PNG pair.")
         self.model.currentTextChanged.connect(self.change_model)
         header.addWidget(self.model)
         layout.addLayout(header)
-        self.mode.currentTextChanged.connect(self.change_mode)
         body = QHBoxLayout()
         self.view = CharacterView()
         self.view.moved.connect(self.move_character)
@@ -115,18 +111,22 @@ class MainWindow(QMainWindow):
         reset = QPushButton("Reset position and size")
         reset.clicked.connect(self.reset_position)
         self.form.addRow(reset)
+        self.form.addRow("Version", QLabel(VERSION))
+        self.check("Check for updates at startup", "check_updates")
+        update = QPushButton("Check GitHub for updates")
+        update.clicked.connect(lambda: self.start_update_check(manual=True))
+        self.form.addRow(update)
+        self.update_status = QLabel("Update check pending")
+        self.update_status.setWordWrap(True)
+        self.update_status.setObjectName("muted")
+        self.form.addRow(self.update_status)
         self.page("Character")
         pair = QPushButton("Load VTuber pair…")
         pair.clicked.connect(lambda: self.choose_set(("idle", "talking")))
         self.form.addRow(pair)
-        group = QPushButton("Load Bongo set…")
-        group.clicked.connect(lambda: self.choose_set(("bongo_base", "bongo_talking", "left_paw", "right_paw")))
-        self.form.addRow(group)
-        for label, key in [("Idle PNG", "idle"), ("Talking PNG", "talking"),
-                           ("Bongo base", "bongo_base"), ("Bongo talking", "bongo_talking"),
-                           ("Left paw", "left_paw"), ("Right paw", "right_paw")]:
+        for label, key in [("Idle PNG", "idle"), ("Talking PNG", "talking")]:
             self.file_row(label, key)
-        self.note("Keep images in each mode the same canvas size. Paw PNGs should be transparent.")
+        self.note("Keep both PNGs on the same canvas size.")
         self.page("Microphone")
         self.mic_combo = QComboBox()
         self.form.addRow("Input device", self.mic_combo)
@@ -136,7 +136,6 @@ class MainWindow(QMainWindow):
         self.refresh_devices()
         self.mic_combo.currentIndexChanged.connect(self.device_changed)
         self.check("Enable microphone", "mic_enabled", self.update_audio)
-        self.check("Also use mic in Bongo mode", "bongo_mic", self.update_audio)
         self.number("Sensitivity ×", "gain", 0.1, 10, 0.1)
         self.number("Voice threshold", "threshold", 0.001, 1, 0.005, 3)
         self.number("Mouth hold (s)", "mouth_speed", 0, 1, 0.02)
@@ -149,14 +148,6 @@ class MainWindow(QMainWindow):
         self.page("Animation")
         self.number("Sway strength", "sway", 0, 2, 0.05)
         self.number("Animation speed", "animation_speed", 0.1, 3, 0.1)
-        self.number("Paw speed", "paw_speed", 2, 30, 1)
-        self.number("Paw movement", "paw_strength", 0, 2, 0.1)
-        self.check("React to mouse clicks", "mouse_enabled")
-        for label, key in [("Left paw keys", "left_keys"), ("Right paw keys", "right_keys")]:
-            edit = QLineEdit(self.s[key])
-            self.form.addRow(label, edit)
-            edit.editingFinished.connect(lambda e=edit, k=key: self.commit_keys(k, e))
-        self.note("Use space-separated A–Z, 0–9, F1–F12, SPACE, ENTER, SHIFT, CTRL, arrows or ; , . /.")
         self.page("Camera")
         self.resolution = QComboBox()
         for w, h in [(640, 480), (1280, 720), (1920, 1080)]:
@@ -218,6 +209,33 @@ class MainWindow(QMainWindow):
 
     def changed(self):
         self.save_timer.start(350)
+
+    def start_update_check(self, manual=False):
+        self.manual_update_check = self.manual_update_check or manual
+        self.update_status.setText("Checking GitHub releases…")
+        self.update_checker.start()
+
+    def poll_updates(self):
+        result = self.update_checker.poll()
+        if result is None:
+            return
+        state, detail = result
+        manual, self.manual_update_check = self.manual_update_check, False
+        if state == "available":
+            self.update_status.setText(f"New release available: {detail}")
+            answer = QMessageBox.question(
+                self, "MyVTuber update", f"Release {detail} is available. Open its GitHub page?",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes)
+            if answer == QMessageBox.Yes:
+                QDesktopServices.openUrl(QUrl(f"https://github.com/{REPOSITORY}/releases/tag/{detail}"))
+        elif state == "current":
+            self.update_status.setText("You are up to date.")
+        elif state == "empty":
+            self.update_status.setText("No published releases found.")
+        else:
+            self.update_status.setText("Update check failed: " + detail)
+        if manual and state != "available":
+            QMessageBox.information(self, "Update check", self.update_status.text())
 
     def persist(self):
         try:
@@ -313,13 +331,10 @@ class MainWindow(QMainWindow):
 
     def load_layers(self):
         try:
-            keys = ("idle", "talking", "bongo_base", "bongo_talking", "left_paw", "right_paw")
+            keys = ("idle", "talking")
             layers = {k: load_png(asset_path(self.root, self.s[k])) for k in keys}
             if layers["idle"].shape != layers["talking"].shape:
                 raise ValueError("Idle and talking PNGs must have the same dimensions.")
-            if any(layers[k].shape != layers["bongo_base"].shape
-                   for k in ("bongo_talking", "left_paw", "right_paw")):
-                raise ValueError("All Bongo PNGs must have the same dimensions.")
             self.renderer.set_layers(layers)
             return True
         except (ValueError, OSError) as exc:
@@ -360,7 +375,7 @@ class MainWindow(QMainWindow):
         self.update_audio()
 
     def update_audio(self):
-        wanted = self.s["mic_enabled"] and (self.s["mode"] == "VTuber" or self.s["bongo_mic"])
+        wanted = self.s["mic_enabled"]
         if wanted and not self.audio_active:
             data = self.mic_combo.currentData()
             if self.s["microphone"] and not data:
@@ -372,28 +387,6 @@ class MainWindow(QMainWindow):
         elif not wanted and self.audio_active:
             self.audio.stop()
             self.audio_active = False
-
-    def change_mode(self, mode):
-        self.set_value("mode", mode)
-        self.model.setEnabled(mode == "VTuber")
-        self.update_audio()
-
-    def update_keys(self):
-        try:
-            self.keys = (parse_keys(self.s["left_keys"]), parse_keys(self.s["right_keys"]))
-        except ValueError as exc:
-            self.status.setText(str(exc))
-            self.keys = ((), ())
-
-    def commit_keys(self, key, edit):
-        try:
-            parse_keys(edit.text())
-        except ValueError as exc:
-            QMessageBox.warning(self, "Key selection", str(exc))
-            edit.setText(self.s[key])
-            return
-        self.set_value(key, edit.text())
-        self.update_keys()
 
     def move_character(self, dx, dy):
         self.s["x"] = min(1, max(0, self.s["x"] + dx))
@@ -426,6 +419,7 @@ class MainWindow(QMainWindow):
             self.camera.start(self.s["width"], self.s["height"], self.s["fps"], self.s["camera_alpha"])
 
     def tick(self):
+        self.poll_updates()
         level = self.audio.read() if self.audio_active else 0.0
         self.meter.setText(f"Level  {level:.3f}    × {self.s['gain']:.1f}")
         self.mic_status.setText(("Microphone: " + self.audio.error) if self.audio.error
@@ -433,11 +427,7 @@ class MainWindow(QMainWindow):
         if self.audio.error and self.audio.error != self.audio_error_seen:
             self.audio_error_seen = self.audio.error
             self.status.setText("Microphone: " + self.audio.error)
-        bongo = self.s["mode"] == "Bongo Cat"
-        ml, mr = self.inputs.mouse() if bongo and self.s["mouse_enabled"] else (False, False)
-        left = bongo and (self.inputs.down(self.keys[0]) or ml)
-        right = bongo and (self.inputs.down(self.keys[1]) or mr)
-        self.renderer.submit(self.s, level, left, right)
+        self.renderer.submit(self.s, level)
         frame = self.store.latest()
         if frame is not None and frame is not self.last_frame:
             self.view.set_frame(frame)

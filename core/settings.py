@@ -6,16 +6,12 @@ MODELS = {
 }
 
 DEFAULTS = {
-    "mode": "VTuber", "idle": "assets/models/model3/idle.png", "talking": "assets/models/model3/talking.png",
-    "bongo_base": "assets/bongo_base.png", "left_paw": "assets/left_paw.png",
-    "right_paw": "assets/right_paw.png", "bongo_talking": "assets/bongo_talking.png",
+    "idle": "assets/models/model3/idle.png", "talking": "assets/models/model3/talking.png",
     "microphone": "", "mic_enabled": True,
     "gain": 1.0, "threshold": 0.035, "mouth_speed": 0.12,
-    "sway": 0.45, "animation_speed": 1.0, "paw_speed": 12.0, "paw_strength": 0.8,
-    "left_keys": "A S D F Q W E R", "right_keys": "J K L ; U I O P",
-    "mouse_enabled": True, "bongo_mic": False, "width": 1280, "height": 720,
+    "sway": 0.45, "animation_speed": 1.0, "width": 1280, "height": 720,
     "fps": 30, "x": 0.5, "y": 0.52, "scale": 0.88, "port": 8765,
-    "camera_alpha": False
+    "camera_alpha": False, "check_updates": True
 }
 
 

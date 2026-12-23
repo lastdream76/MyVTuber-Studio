@@ -39,67 +39,28 @@ class Animator:
         self.mouth = False
         self.last_voice = -100.0
         self.envelope = 0.0
-        self.mode = None
-        self.left = self.right = 0.0
         self.layers = {}
-        self.paws = {}
         rng = random.Random(17)
         self.phase = [rng.uniform(0, math.tau) for _ in range(3)]
 
     def set_layers(self, layers):
         self.layers = layers
-        self.paws = {}
-        for key in ("left_paw", "right_paw"):
-            image = layers[key]
-            x, y, w, h = cv2.boundingRect((image[:, :, 3] > 0).astype(np.uint8))
-            self.paws[key] = (x, y, image[y:y+h, x:x+w].copy())
 
-    def draw_paw(self, base, key, shift):
-        x, y, paw = self.paws[key]
-        if not paw.size:
-            return
-        whole = int(math.floor(shift))
-        fraction = shift - whole
-        y += whole
-        h, w = paw.shape[:2]
-        height = min(h + 1, base.shape[0] - y)
-        if height <= 0:
-            return
-        moved = cv2.warpAffine(paw, np.float32([[1, 0, 0], [0, 1, fraction]]),
-                               (w, h + 1))[:height]
-        area = base[y:y+height, x:x+w]
-        # Both inputs have premultiplied alpha.
-        blend = (area.astype(np.uint16) * (255 - moved[:, :, 3:4].astype(np.uint16)) + 127) // 255
-        area[:] = np.minimum(255, moved.astype(np.uint16) + blend).astype(np.uint8)
-
-    def render(self, s, level, left=False, right=False):
+    def render(self, s, level):
         now = time.monotonic()
-        if self.mode != s["mode"]:
-            self.mode = s["mode"]
-            self.last_voice = -100.0
-            self.envelope = 0.0
         dt = min(0.1, max(0.001, now - self.last))
         self.last = now
         self.t += dt * s["animation_speed"]
         release = max(0.025, s["mouth_speed"] * 0.5)
         self.envelope = max(level * s["gain"], self.envelope * math.exp(-dt / release))
         voice = self.envelope >= s["threshold"]
-        use_mic = s["mic_enabled"] and (s["mode"] == "VTuber" or s["bongo_mic"])
+        use_mic = s["mic_enabled"]
         if voice and use_mic:
             self.last_voice = now
         self.mouth = use_mic and (voice or now - self.last_voice < s["mouth_speed"])
-        a = 1 - math.exp(-s["paw_speed"] * dt)
-        self.left += (float(left) - self.left) * a
-        self.right += (float(right) - self.right) * a
         if not self.layers:
             return np.zeros((s["height"], s["width"], 4), dtype=np.uint8)
-        if s["mode"] == "VTuber":
-            base = self.layers["talking" if self.mouth else "idle"]
-        else:
-            base = self.layers["bongo_talking" if self.mouth else "bongo_base"].copy()
-            for key, amount in (("left_paw", self.left), ("right_paw", self.right)):
-                shift = amount * s["paw_strength"] * base.shape[0] * 0.045
-                self.draw_paw(base, key, shift)
+        base = self.layers["talking" if self.mouth else "idle"]
         t = self.t
         strength = s["sway"]
         angle = strength * (1.8 * math.sin(t * 1.35 + self.phase[0]) +

@@ -20,6 +20,6 @@
   <rect x="48" y="44" width="163" height="30" rx="15" fill="#44376e"/>
   <text x="65" y="64" fill="#d6caff" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">STUDIO / 01</text>
   <text x="46" y="145" fill="#faf7ff" font-family="Segoe UI,Arial,sans-serif" font-size="65" font-weight="700">MyVTuber Studio</text>
-  <text x="50" y="189" fill="#c9c2e6" font-family="Segoe UI,Arial,sans-serif" font-size="23">PNGTuber · Bongo Cat · Virtual Camera</text>
+  <text x="50" y="189" fill="#c9c2e6" font-family="Segoe UI,Arial,sans-serif" font-size="23">PNGTuber · Virtual Camera</text>
   <path d="M50 229h208" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
 </svg>

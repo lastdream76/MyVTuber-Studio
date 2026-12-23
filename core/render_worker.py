@@ -21,9 +21,9 @@ class RenderWorker:
         with self.animation_lock:
             self.animator.set_layers(layers)
 
-    def submit(self, settings, level, left, right):
+    def submit(self, settings, level):
         with self.condition:
-            self.request = (settings.copy(), level, left, right)
+            self.request = (settings.copy(), level)
             self.condition.notify()
 
     def _run(self):
