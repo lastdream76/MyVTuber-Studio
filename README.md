@@ -47,11 +47,11 @@ See the [model guide](docs/MODEL_GUIDE.md) for instructions on preparing your ow
 ### Installation on Windows
 
 1. Download `MyVTuber_Setup.exe` from [Releases](https://github.com/lastdream76/MyVTuber-Studio/releases) when a release is available. Otherwise, build the installer using the instructions below.
-2. Run the installer and approve the administrator prompt to register the camera.
+2. Run the installer and approve the administrator prompt to register the camera. Choose a folder such as `D:\\MyVTuber Studio` or use **Browse**.
 3. Open MyVTuber Studio from the desktop. In **Microphone**, select your input device and adjust the voice threshold.
 4. In **Camera**, click **Start virtual camera**. Select **MyVTuber Camera** in OBS, Discord, or Zoom.
 
-The camera uses Unity Capture. OBS is optional. To uninstall, close the application and run the installer again.
+The camera uses Unity Capture. OBS is optional. To uninstall, close the application and use **Installed apps** in Windows or run `MyVTuber_Uninstall.exe` from the installation folder.
 
 ### Transparent background in OBS
 
@@ -90,11 +90,11 @@ GitHub Actions also runs Windows tests. Testing the actual camera and microphone
 
 ### Publishing a release
 
-Set the version in `core/version.py`, commit and push the changes, then push a matching tag such as `v1.0.0`. The Windows release workflow builds the installer and attaches it to a GitHub Release.
+Set the version in `core/version.py`, commit and push the changes, then push a matching tag such as `v1.0.1`. The Windows release workflow attaches the installer and standalone EXE to a GitHub Release.
 
 ```powershell
-git tag -a v1.0.0 -m "MyVTuber Studio 1.0.0"
-git push origin v1.0.0
+git tag -a v1.0.1 -m "MyVTuber Studio 1.0.1"
+git push origin v1.0.1
 ```
 
 ### License
@@ -142,11 +142,11 @@ Unity Capture retains its MIT license. See [THIRD_PARTY_NOTICES.txt](camera_setu
 ### Установка на Windows
 
 1. Скачай `MyVTuber_Setup.exe` из [Releases](https://github.com/lastdream76/MyVTuber-Studio/releases), когда будет опубликован выпуск. Если выпуска ещё нет, собери установщик по инструкции ниже.
-2. Запусти установщик и подтверди запрос прав администратора для регистрации камеры.
+2. Запусти установщик и подтверди запрос прав администратора для регистрации камеры. Выбери папку, например `D:\\MyVTuber Studio`, или нажми **Обзор**.
 3. Открой MyVTuber Studio с рабочего стола. В разделе **Microphone** выбери микрофон и настрой порог речи.
 4. В разделе **Camera** нажми **Start virtual camera**. В OBS, Discord или Zoom выбери **MyVTuber Camera**.
 
-Камера использует Unity Capture. OBS устанавливать для работы камеры не нужно. Для удаления закрой приложение и снова запусти установщик.
+Камера использует Unity Capture. OBS устанавливать для работы камеры не нужно. Для удаления закрой приложение и открой **Установленные приложения** Windows или запусти `MyVTuber_Uninstall.exe` из папки установки.
 
 ### Прозрачный фон в OBS
 
@@ -185,11 +185,11 @@ GitHub Actions также запускает тесты на Windows. Прове
 
 ### Публикация релиза
 
-Укажи версию в `core/version.py`, отправь изменения и затем создай и отправь соответствующий тег, например `v1.0.0`. Workflow соберёт установщик и прикрепит его к GitHub Release.
+Укажи версию в `core/version.py`, отправь изменения и затем создай и отправь соответствующий тег, например `v1.0.1`. Workflow прикрепит установщик и обычный EXE к GitHub Release отдельными файлами.
 
 ```powershell
-git tag -a v1.0.0 -m "MyVTuber Studio 1.0.0"
-git push origin v1.0.0
+git tag -a v1.0.1 -m "MyVTuber Studio 1.0.1"
+git push origin v1.0.1
 ```
 
 ### Лицензия
