@@ -5,10 +5,12 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&logoColor=white" alt="Windows 11">
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-8B5CF6" alt="All Rights Reserved">
+  <img src="https://img.shields.io/badge/License-Noncommercial-8B5CF6" alt="Noncommercial license">
 </p>
 
 **MyVTuber Studio** — студия для PNG-персонажей на Windows. Выбери модель, поговори в микрофон или нажми клавишу, и персонаж оживёт в предпросмотре. Виртуальная камера передаёт кадр в OBS, Discord и Zoom.
+
+**Сообщество** · [Discord](https://discord.gg/qS9nBYCm4w) · [Все ссылки lastdream76](https://lastdream76.github.io/lastdream76-links/)
 
 [Персонаж](#персонаж) · [Установка](#установка-на-windows) · [Свои модели](docs/MODEL_GUIDE.md) · [Запуск из исходников](#запуск-из-исходников) · [Сборка](#сборка)
 
@@ -77,4 +79,6 @@ GitHub Actions также запускает тесты на Windows. Прове
 
 ## Лицензия
 
-Проект защищён уведомлением [All Rights Reserved](LICENSE). Для коммерческого использования требуется письменное разрешение правообладателя. Unity Capture сохраняет свою лицензию MIT, см. [THIRD_PARTY_NOTICES.txt](camera_setup/THIRD_PARTY_NOTICES.txt).
+Для некоммерческого использования действуют [условия на основе MIT](LICENSE). Коммерческие права сохранены за правообладателем (ARR). Для монетизированных трансляций, платных работ и другого коммерческого использования требуется письменное разрешение.
+
+Unity Capture сохраняет свою лицензию MIT, см. [THIRD_PARTY_NOTICES.txt](camera_setup/THIRD_PARTY_NOTICES.txt).

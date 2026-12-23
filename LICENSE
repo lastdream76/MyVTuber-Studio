@@ -1,14 +1,28 @@
-All Rights Reserved
+MyVTuber Studio Noncommercial License
 
 Copyright (c) 2026 lastdream76
 
-All rights in the original MyVTuber Studio project code and original project
-assets are reserved by their respective copyright holders.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated project assets (the "Software"), to use,
+copy, modify, merge, publish, distribute, and sublicense the Software for
+noncommercial purposes, subject to the following conditions.
 
-No permission is granted to use, reproduce, modify, distribute, sublicense,
-or sell the project or its original assets without prior written permission
-from the applicable copyright holder. Commercial use requires explicit
-written permission.
+The above copyright notice and this permission notice must be included in all
+copies or substantial portions of the Software. Any sublicense must preserve
+the noncommercial restriction and these notices.
 
-This notice does not alter the licenses of third-party components. See
+Commercial use requires prior written permission from the copyright holder.
+Commercial use includes use for commercial advantage or monetary compensation,
+including monetized streams, paid productions, and use in commercial products.
+No commercial rights are granted by this license.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party components retain their respective licenses. See
 camera_setup/THIRD_PARTY_NOTICES.txt for Unity Capture notices.
