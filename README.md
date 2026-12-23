@@ -3,37 +3,128 @@
 </p>
 
 <p align="center">
+  <a href="#russian"><img src="https://img.shields.io/badge/Читать_на_русском-8B5CF6?style=for-the-badge" alt="Читать на русском"></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&logoColor=white" alt="Windows 11">
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/License-Noncommercial-8B5CF6" alt="Noncommercial license">
 </p>
 
-**MyVTuber Studio** — студия для PNG-персонажей на Windows. Выбери модель, поговори в микрофон или нажми клавишу, и персонаж оживёт в предпросмотре. Виртуальная камера передаёт кадр в OBS, Discord и Zoom.
+<a name="english"></a>
 
-**Сообщество** · [Discord](https://discord.gg/qS9nBYCm4w) · [Все ссылки lastdream76](https://lastdream76.github.io/lastdream76-links/)
+## English
 
-[Персонаж](#персонаж) · [Установка](#установка-на-windows) · [Свои модели](docs/MODEL_GUIDE.md) · [Запуск из исходников](#запуск-из-исходников) · [Сборка](#сборка)
+**MyVTuber Studio** is a Windows studio for PNG characters. Speak into your microphone or press a key to animate the character in the live preview. The virtual camera sends frames to OBS, Discord, and Zoom.
 
-## Персонаж
+**Community** · [Discord](https://discord.gg/qS9nBYCm4w) · [All lastdream76 links](https://lastdream76.github.io/lastdream76-links/)
 
-В студию включён один сгенерированный чибик. Слева рот закрыт, справа открыт.
+[Character](#character) · [Installation](#installation-on-windows) · [Custom models](docs/MODEL_GUIDE.md) · [Run from source](#run-from-source) · [Build](#build)
+
+### Character
+
+The studio includes one generated chibi. The mouth is closed on the left and open on the right.
 
 | Idle | Talking |
 | :---: | :---: |
 | <img src="assets/models/model3/idle.png" width="180" alt="Chibi idle"> | <img src="assets/models/model3/talking.png" width="180" alt="Chibi talking"> |
 
-## Режимы студии
+### Studio modes
+
+| VTuber Mode | Bongo Cat Mode |
+| --- | --- |
+| The mouth responds to voice volume. Smooth swaying and bouncing add movement. | Paws respond to selected keys and mouse clicks. Microphone response can be enabled at the same time. |
+| Use the built-in chibi or your own PNGs. | The original Model 1 character responds to input. Custom layers and motion settings are available. |
+
+Both modes support live preview, character positioning and scaling, camera resolution and FPS settings. Switch modes without restarting.
+
+See the [model guide](docs/MODEL_GUIDE.md) for instructions on preparing your own PNGs and paw layers. The guide is in Russian.
+
+### Installation on Windows
+
+1. Download `MyVTuber_Setup.exe` from [Releases](https://github.com/lastdream76/MyVTuber-Studio/releases) when a release is available. Otherwise, build the installer using the instructions below.
+2. Run the installer and approve the administrator prompt to register the camera.
+3. Open MyVTuber Studio from the desktop. In **Microphone**, select your input device and adjust the voice threshold.
+4. In **Camera**, click **Start virtual camera**. Select **MyVTuber Camera** in OBS, Discord, or Zoom.
+
+The camera uses Unity Capture. OBS is optional. To uninstall, close the application and run the installer again.
+
+### Transparent background in OBS
+
+In **Camera**, click **Copy transparent OBS URL**. Add a **Browser** source in OBS, paste the URL, and match its dimensions to the camera settings. The virtual camera uses a black background by default. **Transparent output (ARGB)** requires a compatible receiver.
+
+### Run from source
+
+Requirements are Windows 11 x64 and Python 3.11+. You can open the project in PyCharm.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py
+```
+
+If activation is unavailable, use `.\.venv\Scripts\python.exe` with the desired arguments from the project directory. Settings are saved in `settings.json`.
+
+### Build
+
+With the environment activated, run
+
+```powershell
+.\build_release.ps1
+```
+
+The script builds `dist/MyVTuber.exe` and `dist/MyVTuber_Setup.exe` using PyInstaller and the Windows .NET Framework compiler.
+
+To run tests
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions also runs Windows tests. Testing the actual camera and microphone requires the corresponding devices.
+
+### License
+
+The [MIT-based terms](LICENSE) permit noncommercial use. Commercial rights are reserved (ARR). Monetized streams, paid productions, and other commercial use require written permission.
+
+Unity Capture retains its MIT license. See [THIRD_PARTY_NOTICES.txt](camera_setup/THIRD_PARTY_NOTICES.txt).
+
+---
+
+<a name="russian"></a>
+
+## Русский
+
+<a href="#english"><img src="https://img.shields.io/badge/Read_in_English-8B5CF6?style=for-the-badge" alt="Read in English"></a>
+
+**MyVTuber Studio** — студия для PNG-персонажей на Windows. Поговори в микрофон или нажми клавишу, и персонаж оживёт в предпросмотре. Виртуальная камера передаёт кадр в OBS, Discord и Zoom.
+
+**Сообщество** · [Discord](https://discord.gg/qS9nBYCm4w) · [Все ссылки lastdream76](https://lastdream76.github.io/lastdream76-links/)
+
+[Персонаж](#персонаж) · [Установка](#установка-на-windows) · [Свои модели](docs/MODEL_GUIDE.md) · [Запуск из исходников](#запуск-из-исходников) · [Сборка](#сборка)
+
+### Персонаж
+
+В студию включён один сгенерированный чибик. Слева рот закрыт, справа открыт.
+
+| Idle | Talking |
+| :---: | :---: |
+| <img src="assets/models/model3/idle.png" width="180" alt="Чибик с закрытым ртом"> | <img src="assets/models/model3/talking.png" width="180" alt="Чибик с открытым ртом"> |
+
+### Режимы студии
 
 | VTuber Mode | Bongo Cat Mode |
 | --- | --- |
 | Рот реагирует на громкость голоса. Плавное покачивание и подпрыгивание добавляют движение. | Лапы реагируют на выбранные клавиши и клики мыши. Реакцию на микрофон можно включить одновременно. |
-| Встроенный чибик или свои PNG. | Исходный персонаж Model 1 реагирует лапами на ввод. Доступны свои слои и настройка движения. |
+| Встроенный чибик или свои PNG. | Исходный персонаж Model 1 реагирует на ввод. Доступны свои слои и настройка движения. |
 
 В обоих режимах доступны предпросмотр, перемещение и масштабирование персонажа, настройка FPS и разрешения камеры. Переключение работает без перезапуска.
 
 Как подготовить свои PNG и слои лап, описано в [руководстве по моделям](docs/MODEL_GUIDE.md).
 
-## Установка на Windows
+### Установка на Windows
 
 1. Скачай `MyVTuber_Setup.exe` из [Releases](https://github.com/lastdream76/MyVTuber-Studio/releases), когда будет опубликован выпуск. Если выпуска ещё нет, собери установщик по инструкции ниже.
 2. Запусти установщик и подтверди запрос прав администратора для регистрации камеры.
@@ -46,7 +137,7 @@
 
 В **Camera** нажми **Copy transparent OBS URL**. В OBS добавь источник **Browser**, вставь URL и выставь размеры как в настройках камеры. Виртуальная камера по умолчанию передаёт чёрный фон. Режим **Transparent output (ARGB)** требует совместимого получателя.
 
-## Запуск из исходников
+### Запуск из исходников
 
 Нужны Windows 11 x64 и Python 3.11+. Проект можно открыть в PyCharm.
 
@@ -59,7 +150,7 @@ python main.py
 
 Если активация недоступна, используй `.\.venv\Scripts\python.exe` с нужными аргументами из корня проекта. Настройки сохраняются в `settings.json`.
 
-## Сборка
+### Сборка
 
 В активированном окружении выполни
 
@@ -77,7 +168,7 @@ python -m unittest discover -s tests -v
 
 GitHub Actions также запускает тесты на Windows. Проверка реальной камеры и микрофона требует соответствующих устройств.
 
-## Лицензия
+### Лицензия
 
 Для некоммерческого использования действуют [условия на основе MIT](LICENSE). Коммерческие права сохранены за правообладателем (ARR). Для монетизированных трансляций, платных работ и другого коммерческого использования требуется письменное разрешение.
 
