@@ -2,13 +2,11 @@ import json
 from pathlib import Path
 
 MODELS = {
-    "Model 1": ("assets/idle.png", "assets/talking.png"),
-    "Model 2": ("assets/models/model2/idle.png", "assets/models/model2/talking.png"),
-    "Model 3": ("assets/models/model3/idle.png", "assets/models/model3/talking.png"),
+    "Chibi": ("assets/models/model3/idle.png", "assets/models/model3/talking.png"),
 }
 
 DEFAULTS = {
-    "mode": "VTuber", "idle": "assets/idle.png", "talking": "assets/talking.png",
+    "mode": "VTuber", "idle": "assets/models/model3/idle.png", "talking": "assets/models/model3/talking.png",
     "bongo_base": "assets/bongo_base.png", "left_paw": "assets/left_paw.png",
     "right_paw": "assets/right_paw.png", "bongo_talking": "assets/bongo_talking.png",
     "microphone": "", "mic_enabled": True,
@@ -31,6 +29,11 @@ def load_settings(path: Path):
             value = loaded.get(key, default)
             if type(value) is type(default) or (type(default) is float and type(value) is int):
                 data[key] = value
+        if (data["idle"], data["talking"]) in (
+            ("assets/idle.png", "assets/talking.png"),
+            ("assets/models/model2/idle.png", "assets/models/model2/talking.png"),
+        ):
+            data["idle"], data["talking"] = MODELS["Chibi"]
     return data
 
 
