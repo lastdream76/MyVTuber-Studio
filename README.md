@@ -16,7 +16,7 @@
 
 ## English
 
-**MyVTuber Studio** is a Windows studio for PNG characters. Speak into your microphone or press a key to animate the character in the live preview. The virtual camera sends frames to OBS, Discord, and Zoom.
+**MyVTuber Studio** is a Windows studio for PNG characters. Speak into your microphone to animate the character in the live preview. The virtual camera sends frames to OBS, Discord, and Zoom.
 
 **Community** · [Discord](https://discord.gg/qS9nBYCm4w) · [All lastdream76 links](https://lastdream76.github.io/lastdream76-links/)
 
@@ -24,11 +24,15 @@
 
 ### Character
 
-The studio includes one generated chibi. The mouth is closed on the left and open on the right.
+The studio includes the generated chibi and the original drawn model. Choose **Chibi** or **Drawn** in the model selector. The mouth is closed on the left and open on the right.
 
 | Idle | Talking |
 | :---: | :---: |
 | <img src="assets/models/model3/idle.png" width="180" alt="Chibi idle"> | <img src="assets/models/model3/talking.png" width="180" alt="Chibi talking"> |
+
+| Drawn idle | Drawn talking |
+| :---: | :---: |
+| <img src="assets/models/model2/idle.png" width="180" alt="Drawn idle"> | <img src="assets/models/model2/talking.png" width="180" alt="Drawn talking"> |
 
 ### Features
 
@@ -115,11 +119,15 @@ Unity Capture retains its MIT license. See [THIRD_PARTY_NOTICES.txt](camera_setu
 
 ### Персонаж
 
-В студию включён один сгенерированный чибик. Слева рот закрыт, справа открыт.
+В студии есть сгенерированный чибик и рисованная модель. Выбери **Chibi** или **Drawn** в списке моделей. Слева рот закрыт, справа открыт.
 
 | Idle | Talking |
 | :---: | :---: |
 | <img src="assets/models/model3/idle.png" width="180" alt="Чибик с закрытым ртом"> | <img src="assets/models/model3/talking.png" width="180" alt="Чибик с открытым ртом"> |
+
+| Рисованная, рот закрыт | Рисованная, рот открыт |
+| :---: | :---: |
+| <img src="assets/models/model2/idle.png" width="180" alt="Рисованная с закрытым ртом"> | <img src="assets/models/model2/talking.png" width="180" alt="Рисованная с открытым ртом"> |
 
 ### Возможности
 

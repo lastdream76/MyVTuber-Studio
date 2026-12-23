@@ -38,6 +38,10 @@ class WindowTests(unittest.TestCase):
                 self.assertEqual(window.model.currentText(), "Chibi")
                 self.assertEqual(settings["idle"], "assets/models/model3/idle.png")
                 self.assertEqual(settings["talking"], "assets/models/model3/talking.png")
+                window.model.setCurrentText("Drawn")
+                self.assertEqual(settings["idle"], "assets/models/model2/idle.png")
+                window.model.setCurrentText("Chibi")
+                self.assertEqual(settings["idle"], "assets/models/model3/idle.png")
                 settings["mic_enabled"] = False
                 window.tick()
                 self.assertTrue(window.model.isEnabled())
