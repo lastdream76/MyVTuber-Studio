@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.log
+settings.json
+settings.json.tmp
+.idea/workspace.xml
+.idea/shelf/
