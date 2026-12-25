@@ -164,8 +164,8 @@ class MainWindow(QMainWindow):
         self.fps.currentIndexChanged.connect(self.camera_format)
         self.alpha_box = self.check("Transparent OBS output (ARGB)", "camera_alpha")
         self.note(
-            "In OBS, add MyVTuber Camera as a Video Capture Device. Set Resolution/FPS Type "
-            "to Custom and Video Format to ARGB; Any or RGB24 drops transparency.")
+            "The camera now offers ARGB first so OBS can keep transparency automatically. "
+            "If the background is still opaque, set Video Format to ARGB; RGB24 drops alpha.")
         url = f"http://127.0.0.1:{self.s['port']}/"
         self.form.addRow(QLabel(url))
         copy = QPushButton("Copy transparent OBS URL")
