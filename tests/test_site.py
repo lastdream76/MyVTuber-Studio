@@ -78,6 +78,8 @@ class SiteTests(unittest.TestCase):
             content = (SITE / page_name).read_text(encoding="utf-8")
             self.assertIn("assets/favicon.ico", content)
             self.assertIn("assets/favicon.png", content)
+            self.assertEqual(content.count('class="brand-avatar"'), 2)
+            self.assertNotIn("brand-mark", content)
 
     def test_custom_model_tutorial_matches_app_requirements(self):
         content = (SITE / "models.html").read_text(encoding="utf-8")
@@ -93,10 +95,11 @@ class SiteTests(unittest.TestCase):
         for requirement in (
             "Нарисуй два состояния", "Совмести холсты", "800 × 800",
             "8-бит", "одинаковые", "Загрузи модель",
-            "Настрой голос и камеру", "Чтобы фон в OBS был прозрачным",
+            "Настрой голос и камеру", "Video Format to ARGB",
         ):
             self.assertIn(requirement, script)
-        self.assertIn("For a transparent OBS background", content)
+        self.assertIn("Video Format to ARGB", content)
+        self.assertIn("Форматы Any и RGB24", script)
         for requirement in ("Make your own", "Draw two expressions", "Load your model"):
             self.assertIn(requirement, content)
 

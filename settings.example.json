@@ -15,6 +15,7 @@
   "y": 0.52,
   "scale": 0.88,
   "port": 8765,
-  "camera_alpha": false,
+  "camera_alpha": true,
+  "camera_alpha_migrated": true,
   "check_updates": true
 }

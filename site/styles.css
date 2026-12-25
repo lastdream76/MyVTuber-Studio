@@ -37,11 +37,7 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
-.brand-mark {
-  width: 34px; height: 34px; display: grid; place-items: center;
-  border-radius: 11px; color: #171320; font-size: 19px; font-weight: 800;
-  background: linear-gradient(135deg, var(--purple), var(--pink));
-}
+.brand-avatar { width: 34px; height: 34px; flex: none; border-radius: 11px; object-fit: cover; }
 .brand-light { color: #bdb8cb; font-weight: 500; }
 nav { display: flex; align-items: center; gap: 28px; }
 .nav-link { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: color .2s ease; }
@@ -126,7 +122,7 @@ h1 { margin-bottom: 19px; font-size: clamp(46px, 6vw, 70px); line-height: 1.07; 
 .small-print { max-width: var(--max-width); margin: -31px auto 34px; color: #777384; font-size: 10px; line-height: 1.8; }
 .small-print a, .guide-license a { color: #bbb0dc; text-decoration: underline; text-decoration-color: rgba(187,176,220,.45); text-underline-offset: 3px; }
 .site-footer { min-height: 83px; margin-top: auto; border-top: 1px solid var(--line); color: #817d8e; font-size: 10px; }
-.footer-brand { color: var(--text); font-size: 12px; }.footer-brand .brand-mark { width: 27px; height: 27px; border-radius: 8px; font-size: 15px; }
+.footer-brand { color: var(--text); font-size: 12px; }.footer-brand .brand-avatar { width: 27px; height: 27px; border-radius: 8px; }
 .footer-support { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .footer-support a { color: #bbb5c8; text-decoration: none; }
 .footer-support a:hover { color: var(--text); }
@@ -183,7 +179,7 @@ h1 { margin-bottom: 19px; font-size: clamp(46px, 6vw, 70px); line-height: 1.07; 
 }
 @media (max-width: 420px) {
   .brand { font-size: 13px; gap: 8px; }
-  .brand-mark { width: 30px; height: 30px; }
+  .brand-avatar { width: 30px; height: 30px; }
   .button-small { min-height: 36px; padding: 0 11px; font-size: 10px; }
   .hero-actions .button { width: 100%; }
   .model-pair { gap: 9px; }
