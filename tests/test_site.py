@@ -73,11 +73,19 @@ class SiteTests(unittest.TestCase):
     def test_custom_model_tutorial_matches_app_requirements(self):
         content = (SITE / "models.html").read_text(encoding="utf-8")
         script = (SITE / "language.js").read_text(encoding="utf-8")
-        for requirement in ("800 × 800", "8-bit", "Load VTuber pair", "Voice threshold"):
+        for requirement in (
+            "Make your own", "Draw two expressions", "Line up both canvases",
+            "Load your model", "Set up your voice and camera", "800 × 800",
+            "8-bit", "Load VTuber pair", "Voice threshold",
+        ):
             self.assertIn(requirement, content)
         for requirement in ("select your mic and adjust", "выбери микрофон и настрой"):
             self.assertIn(requirement, script)
-        for requirement in ("800 × 800", "8-бит", "одинаковые", "Загрузи модель"):
+        for requirement in (
+            "Нарисуй два состояния", "Совмести холсты", "800 × 800",
+            "8-бит", "одинаковые", "Загрузи модель",
+            "Настрой голос и камеру",
+        ):
             self.assertIn(requirement, script)
 
     def test_bilingual_pages_have_complete_translations_and_toggle(self):
@@ -113,11 +121,16 @@ class SiteTests(unittest.TestCase):
         self.assertIn("PNG-персонажи", script)
         for old_phrase in (
             "Your character.", "Your stream.", "One canvas. Two expressions.",
-            "Your story.", "Твой персонаж.", "Твой эфир.",
+            "Your story.", "See you on stream?", "Твой персонаж.", "Твой эфир.",
+            "Увидимся в эфире?",
             "Один холст. Два состояния.", "Твоя история.",
         ):
             self.assertNotIn(old_phrase, home)
             self.assertNotIn(old_phrase, script)
+        self.assertIn("Install MyVTuber Studio", home)
+        self.assertIn("PNG character", script)
+        self.assertIn("Установи MyVTuber Studio", script)
+        self.assertIn("PNG-персонажа", script)
         self.assertNotIn("models.caption", home)
 
 
