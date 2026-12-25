@@ -44,6 +44,8 @@ MyVTuber checks the latest published GitHub release at startup. You can disable 
 
 See the [model guide](docs/MODEL_GUIDE.md) for instructions on preparing your own PNGs. The guide is in Russian.
 
+The static project website is published at [lastdream76.github.io/MyVTuber-Studio](https://lastdream76.github.io/MyVTuber-Studio/).
+
 ### Installation on Windows
 
 1. Download `MyVTuber_Setup.exe` from [Releases](https://github.com/lastdream76/MyVTuber-Studio/releases) when a release is available. Otherwise, build the installer using the instructions below.
@@ -138,6 +140,8 @@ Unity Capture retains its MIT license. See [THIRD_PARTY_NOTICES.txt](camera_setu
 При запуске программа проверяет последний опубликованный релиз GitHub. Проверку можно отключить в **General** или запустить вручную. При обнаружении новой версии приложение предложит открыть страницу релиза.
 
 Как подготовить свои PNG, описано в [руководстве по моделям](docs/MODEL_GUIDE.md).
+
+Статический сайт проекта публикуется на [lastdream76.github.io/MyVTuber-Studio](https://lastdream76.github.io/MyVTuber-Studio/).
 
 ### Установка на Windows
 
