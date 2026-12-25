@@ -1,4 +1,5 @@
 import unittest
+import threading
 from unittest.mock import patch
 from urllib.request import urlopen
 
@@ -59,6 +60,7 @@ class OutputTests(unittest.TestCase):
         self.assertFalse(camera.error)
         self.assertEqual(tuple(sent[0][0, 0]), (100, 50, 25))
         self.assertFalse(sent[-1].any())
+        self.assertEqual(camera.state, "stopped")
 
     def test_camera_alpha_and_missing_driver(self):
         store = FrameStore()
@@ -75,7 +77,43 @@ class OutputTests(unittest.TestCase):
         with patch("core.virtual_camera.pyvirtualcam.Camera",
                    side_effect=RuntimeError("No camera registered with this name.")):
             camera._run(2, 2, 30)
-        self.assertIn("Install MyVTuber Camera", camera.error)
+        self.assertIn("MyVTuber_Setup.exe", camera.error)
+        self.assertEqual(camera.state, "stopped")
+
+    def test_camera_start_stop_and_duplicate_start(self):
+        store = FrameStore()
+        camera = VirtualCamera(store)
+        entered = threading.Event()
+
+        class FakeCamera:
+            def __init__(self, **kwargs):
+                self_test.assertEqual(kwargs["backend"], "unitycapture")
+                self_test.assertEqual(kwargs["device"], "MyVTuber Camera")
+
+            def __enter__(self):
+                entered.set()
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def send(self, frame):
+                pass
+
+            def sleep_until_next_frame(self):
+                camera.stop_event.wait(1)
+
+        self_test = self
+        with patch("core.virtual_camera.pyvirtualcam.Camera", FakeCamera):
+            self.assertTrue(camera.start(2, 2, 30))
+            self.assertFalse(camera.start(2, 2, 30))
+            self.assertTrue(entered.wait(2))
+            camera.stop()
+            camera.thread.join(timeout=2)
+
+        self.assertFalse(camera.thread.is_alive())
+        self.assertEqual(camera.state, "stopped")
+        self.assertFalse(camera.error)
 
 
 if __name__ == "__main__":

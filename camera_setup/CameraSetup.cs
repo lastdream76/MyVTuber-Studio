@@ -58,8 +58,26 @@ class CameraSetup
     static bool Owned() {
         using (RegistryKey k = Registry.LocalMachine.OpenSubKey(ClassKey))
         using (RegistryKey server = Registry.LocalMachine.OpenSubKey(ClassKey + @"\InprocServer32"))
-            return k != null && server != null && (string)k.GetValue("") == Name &&
-                String.Equals((string)server.GetValue(""), Dll, StringComparison.OrdinalIgnoreCase);
+        using (RegistryKey instance = Registry.LocalMachine.OpenSubKey(InstanceKey))
+        {
+            if (k == null || server == null || instance == null) return false;
+            object name = k.GetValue("");
+            object serverPath = server.GetValue("");
+            object devicePath = instance.GetValue("DevicePath");
+            return name is string && (string)name == Name &&
+                serverPath is string && String.Equals((string)serverPath, Dll,
+                    StringComparison.OrdinalIgnoreCase) &&
+                devicePath is string && String.Equals((string)devicePath, "foo:bar",
+                    StringComparison.OrdinalIgnoreCase);
+        }
+    }
+    static bool ReferencesDll() {
+        using (RegistryKey server = Registry.LocalMachine.OpenSubKey(ClassKey + @"\InprocServer32"))
+        {
+            object serverPath = server == null ? null : server.GetValue("");
+            return serverPath is string && String.Equals((string)serverPath, Dll,
+                StringComparison.OrdinalIgnoreCase);
+        }
     }
     static IntPtr Alloc<T>(T value) {
         IntPtr p = Marshal.AllocCoTaskMem(Marshal.SizeOf(typeof(T)));
@@ -131,7 +149,9 @@ class CameraSetup
         try {
             string action = args.Length == 0 ? "check" : args[0].ToLowerInvariant();
             if (action == "check") {
-                Console.WriteLine(Exists(ClassKey) || Exists(InstanceKey) ? (Owned() ? "installed" : "occupied") : "available");
+                bool classExists = Exists(ClassKey), instanceExists = Exists(InstanceKey);
+                Console.WriteLine(!classExists && !instanceExists ? "available" :
+                    Owned() ? "installed" : ReferencesDll() ? "conflict" : "occupied");
                 return 0;
             }
             if (action == "probe") { Probe(); return 0; }

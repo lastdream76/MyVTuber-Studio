@@ -411,12 +411,18 @@ class MainWindow(QMainWindow):
         self.changed()
 
     def toggle_camera(self):
-        if self.camera.thread and self.camera.thread.is_alive():
+        if self.camera.state in ("starting", "running"):
             self.camera.stop()
             self.status.setText("Stopping virtual camera")
+        elif self.camera.state == "stopping":
+            return
         else:
             self.camera_error_seen = ""
-            self.camera.start(self.s["width"], self.s["height"], self.s["fps"], self.s["camera_alpha"])
+            if self.camera.start(
+                    self.s["width"], self.s["height"], self.s["fps"], self.s["camera_alpha"]):
+                self.status.setText("Connecting to MyVTuber Camera…")
+            else:
+                self.status.setText("The previous camera session is still closing.")
 
     def tick(self):
         self.poll_updates()
@@ -434,26 +440,41 @@ class MainWindow(QMainWindow):
             self.last_frame = frame
         if self.renderer.error:
             self.status.setText("Rendering: " + self.renderer.error)
-        alive = bool(self.camera.thread and self.camera.thread.is_alive())
-        self.cam_button.setText("Stop virtual camera" if alive else "Start virtual camera")
-        self.resolution.setEnabled(not alive)
-        self.fps.setEnabled(not alive)
-        self.alpha_box.setEnabled(not alive)
+        camera_state = self.camera.state
+        self.cam_button.setText(
+            "Cancel camera start" if camera_state == "starting"
+            else "Stop virtual camera" if camera_state == "running"
+            else "Stopping…" if camera_state == "stopping" else "Start virtual camera")
+        self.cam_button.setEnabled(camera_state != "stopping")
+        self.resolution.setEnabled(camera_state == "stopped")
+        self.fps.setEnabled(camera_state == "stopped")
+        self.alpha_box.setEnabled(camera_state == "stopped")
         if self.camera.error and self.camera.error != self.camera_error_seen:
             self.camera_error_seen = self.camera.error
             self.status.setText("Virtual camera: " + self.camera.error)
-        elif self.camera.running:
+        elif camera_state == "starting":
+            self.status.setText("Connecting to MyVTuber Camera…")
+        elif camera_state == "running":
             self.status.setText("MyVTuber Camera active")
-        elif not alive and self.status.text() in ("MyVTuber Camera active", "Stopping virtual camera"):
+        elif camera_state == "stopping":
+            self.status.setText("Stopping virtual camera")
+        elif not self.camera.error and self.status.text() in (
+                "MyVTuber Camera active", "Stopping virtual camera", "Connecting to MyVTuber Camera…"):
             self.status.setText("Camera stopped")
 
     def closeEvent(self, event):
+        self.camera.stop()
+        if self.camera.thread:
+            self.camera.thread.join(timeout=5)
+            if self.camera.thread.is_alive():
+                QMessageBox.warning(
+                    self, "MyVTuber Studio",
+                    "The virtual camera is still shutting down. Wait a moment and close the app again.")
+                event.ignore()
+                return
         self.timer.stop()
         self.audio.stop()
         self.renderer.stop()
-        self.camera.stop()
-        if self.camera.thread:
-            self.camera.thread.join(timeout=1)
         self.output.stop()
         self.persist()
         event.accept()

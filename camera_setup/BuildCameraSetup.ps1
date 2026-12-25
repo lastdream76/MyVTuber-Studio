@@ -4,9 +4,14 @@ $root = Split-Path $camera -Parent
 $dist = Join-Path $root "dist"
 $app = Join-Path $dist "MyVTuber.exe"
 if (-not (Test-Path -LiteralPath $app)) { throw "Build dist\MyVTuber.exe first." }
+$license = Join-Path $root "launcher\license.html"
+if (-not (Test-Path -LiteralPath $license)) { throw "The project license page is missing." }
 $build = Join-Path $dist "camera-build"
 New-Item -ItemType Directory -Force $build | Out-Null
 $compiler = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+if (-not (Test-Path -LiteralPath $compiler)) {
+    throw ".NET Framework 4.x x64 compiler (csc.exe) is required to build the installer."
+}
 $versionText = Get-Content -LiteralPath (Join-Path $root "core\version.py") -Raw
 if ($versionText -notmatch '(?m)^VERSION = "(\d+\.\d+\.\d+)"') { throw "Invalid project version." }
 $version = $Matches[1]
@@ -34,9 +39,17 @@ foreach ($file in @("CameraSetup-x64.exe", "CameraSetup-x86.exe")) {
     $argsList += "/resource:" + (Join-Path $build $file) + "," + $file
 }
 $argsList += "/resource:" + $app + ",MyVTuber.exe"
+$argsList += "/resource:" + $license + ",license.html"
 $argsList += (Join-Path $camera "Installer.cs")
 $argsList += $versionFile
 & $compiler @argsList
 if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed." }
 Write-Host "Built dist\MyVTuber_Setup.exe"
+$signature = Get-AuthenticodeSignature -LiteralPath (Join-Path $dist "MyVTuber_Setup.exe")
+if ($signature.Status -eq "Valid") {
+    Write-Host "Installer signature: Valid"
+} else {
+    Write-Warning ("Installer is not signed with a trusted code-signing certificate (status: " +
+        $signature.Status + ").")
+}
 
