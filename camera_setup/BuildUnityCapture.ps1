@@ -29,15 +29,21 @@ try {
     $project = Join-Path $sourceRoot.FullName "Source\UnityCaptureFilter.vcxproj"
     $msbuild = (Get-Command msbuild.exe -ErrorAction Stop).Source
     $installation = Split-Path (Split-Path (Split-Path (Split-Path $msbuild -Parent) -Parent) -Parent) -Parent
-    $vsMajor = [IO.Path]::GetFileName((Split-Path $installation -Parent))
-    switch ($vsMajor) {
-        "18" { $platformToolset = "v180" }
-        "17" { $platformToolset = "v143" }
-        "16" { $platformToolset = "v142" }
-        "15" { $platformToolset = "v141" }
-        "14" { $platformToolset = "v140" }
-        default { throw "Unsupported Visual Studio version at $installation." }
+    $vcTargets = Join-Path $installation "MSBuild\Microsoft\VC"
+    $platformToolsets = @(
+        foreach ($target in Get-ChildItem -LiteralPath $vcTargets -Directory) {
+            $platforms = Join-Path $target.FullName "Platforms\Win32\PlatformToolsets"
+            if (Test-Path -LiteralPath $platforms) {
+                Get-ChildItem -LiteralPath $platforms -Directory |
+                    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName "Toolset.props") } |
+                    Select-Object -ExpandProperty Name
+            }
+        }
+    ) | Sort-Object -Unique { [int]($_ -replace "^v", "") }
+    if (-not $platformToolsets) {
+        throw "No installed Visual Studio C++ platform toolset was found under $vcTargets."
     }
+    $platformToolset = $platformToolsets[-1]
     New-Item -ItemType Directory -Force $output | Out-Null
     foreach ($platform in @("x64", "Win32")) {
         & $msbuild $project /nologo /m "/p:Configuration=Release" ("/p:Platform=" + $platform) ("/p:PlatformToolset=" + $platformToolset)
