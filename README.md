@@ -57,7 +57,7 @@ The camera uses the bundled Unity Capture DirectShow filter; OBS is optional. Th
 
 ### Transparent background in OBS
 
-In **Camera**, click **Copy transparent OBS URL**. Add a **Browser** source in OBS, paste the URL, and match its dimensions to the camera settings. This is the recommended way to get transparency in OBS; the ARGB checkbox does not affect this source. Selecting **MyVTuber Camera** as a video-capture device may show an opaque background; **Send ARGB through virtual camera** works only with receivers that support alpha. Keep MyVTuber Studio running while the browser source is in use.
+In MyVTuber Studio's **Camera** tab, leave **Transparent OBS output (ARGB)** enabled. In OBS, add **MyVTuber Camera** as a **Video Capture Device**, set **Resolution/FPS Type** to **Custom**, and select **ARGB** as **Video Format**. OBS's **Any** or **RGB24** formats discard the alpha channel. The **Copy transparent OBS URL** Browser source remains available as an alternative.
 
 ### Run from source
 
@@ -154,7 +154,7 @@ Unity Capture retains its MIT license. See [THIRD_PARTY_NOTICES.txt](camera_setu
 
 ### Прозрачный фон в OBS
 
-В **Camera** нажми **Copy transparent OBS URL**. В OBS добавь источник **Browser**, вставь URL и выставь размеры как в настройках камеры. Это рекомендуемый способ получить прозрачный фон в OBS; настройка ARGB на этот источник не влияет. При выборе **MyVTuber Camera** как устройства захвата видео фон может быть непрозрачным; режим **Send ARGB through virtual camera** работает только в программах с поддержкой альфа-канала. Не закрывай MyVTuber Studio, пока используешь Browser.
+Оставь включённой настройку **Transparent OBS output (ARGB)** во вкладке **Camera**. В OBS добавь **MyVTuber Camera** как источник **Video Capture Device**, задай **Resolution/FPS Type: Custom** и выбери **Video Format: ARGB**. Форматы **Any** и **RGB24** отбрасывают альфа-канал. Источник **Browser** с URL из **Copy transparent OBS URL** остаётся альтернативой.
 
 ### Запуск из исходников
 

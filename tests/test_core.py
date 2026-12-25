@@ -15,9 +15,22 @@ class CoreTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "settings.json"
             s = load_settings(path)
+            self.assertTrue(s["camera_alpha"])
             s["gain"] = 2.0
             save_settings(path, s)
             self.assertEqual(load_settings(path)["gain"], 2.0)
+
+    def test_old_settings_enable_argb_once_but_keep_later_user_choice(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "settings.json"
+            path.write_text('{"camera_alpha": false}', encoding="utf-8")
+            migrated = load_settings(path)
+            self.assertTrue(migrated["camera_alpha"])
+            self.assertTrue(migrated["camera_alpha_migrated"])
+            save_settings(path, migrated)
+            migrated["camera_alpha"] = False
+            save_settings(path, migrated)
+            self.assertFalse(load_settings(path)["camera_alpha"])
 
     def test_alpha_composite(self):
         bottom = np.array([[[0, 0, 1, 1]]], dtype=np.float32)

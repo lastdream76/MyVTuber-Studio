@@ -12,7 +12,7 @@ DEFAULTS = {
     "gain": 1.0, "threshold": 0.035, "mouth_speed": 0.12,
     "sway": 0.45, "animation_speed": 1.0, "width": 1280, "height": 720,
     "fps": 30, "x": 0.5, "y": 0.52, "scale": 0.88, "port": 8765,
-    "camera_alpha": False, "check_updates": True
+    "camera_alpha": True, "camera_alpha_migrated": True, "check_updates": True
 }
 
 
@@ -26,6 +26,9 @@ def load_settings(path: Path):
             value = loaded.get(key, default)
             if type(value) is type(default) or (type(default) is float and type(value) is int):
                 data[key] = value
+        if loaded.get("camera_alpha_migrated") is not True:
+            data["camera_alpha"] = True
+            data["camera_alpha_migrated"] = True
         if (data["idle"], data["talking"]) == ("assets/idle.png", "assets/talking.png"):
             data["idle"], data["talking"] = MODELS["Chibi"]
     return data
