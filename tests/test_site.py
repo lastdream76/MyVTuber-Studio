@@ -106,6 +106,20 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="language-toggle"', content)
             self.assertIn("language.js", content)
 
+    def test_homepage_uses_plain_description_in_both_languages(self):
+        home = (SITE / "index.html").read_text(encoding="utf-8")
+        script = (SITE / "language.js").read_text(encoding="utf-8")
+        self.assertIn("PNG characters", script)
+        self.assertIn("PNG-персонажи", script)
+        for old_phrase in (
+            "Your character.", "Your stream.", "One canvas. Two expressions.",
+            "Your story.", "Твой персонаж.", "Твой эфир.",
+            "Один холст. Два состояния.", "Твоя история.",
+        ):
+            self.assertNotIn(old_phrase, home)
+            self.assertNotIn(old_phrase, script)
+        self.assertNotIn("models.caption", home)
+
 
 if __name__ == "__main__":
     unittest.main()
