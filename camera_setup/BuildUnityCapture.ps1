@@ -35,11 +35,14 @@ try {
             $platforms = Join-Path $target.FullName "Platforms\Win32\PlatformToolsets"
             if (Test-Path -LiteralPath $platforms) {
                 Get-ChildItem -LiteralPath $platforms -Directory |
-                    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName "Toolset.props") } |
+                    Where-Object {
+                        $_.Name -match "^v\d+$" -and
+                        (Test-Path -LiteralPath (Join-Path $_.FullName "Toolset.props"))
+                    } |
                     Select-Object -ExpandProperty Name
             }
         }
-    ) | Sort-Object -Unique { [int]($_ -replace "^v", "") }
+    ) | Sort-Object { [int]($_ -replace "^v", "") } -Unique
     if (-not $platformToolsets) {
         throw "No installed Visual Studio C++ platform toolset was found under $vcTargets."
     }
