@@ -118,9 +118,6 @@ h1 { margin-bottom: 19px; font-size: clamp(46px, 6vw, 70px); line-height: 1.07; 
 .model-pair figcaption { position: absolute; left: 14px; bottom: 13px; display: flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; color: #c8c2d1; background: rgba(17,16,23,.78); font-size: 9px; }
 .state-dot { width: 6px; height: 6px; border-radius: 50%; background: #9d93b2; }
 .state-active { background: #a8e9c0; box-shadow: 0 0 8px rgba(168,233,192,.65); }
-.model-caption { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 11px; color: #9b96a8; font-size: 11px; }
-.model-caption p { margin: 0; }.model-caption strong { color: #d5c4ff; }
-.caption-line { width: 28px; height: 1px; background: linear-gradient(90deg, transparent, #aa91ef); }
 .text-link { color: #c7b1ff; font-size: 11px; font-weight: 700; text-decoration: none; }
 .text-link:hover, .small-print a:hover, .guide-license a:hover { color: #f0b1e4; }
 .install-banner, .guide-cta { width: min(var(--max-width), calc(100% - 48px)); min-height: 185px; margin: 0 auto 70px; padding: 36px 44px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid rgba(184,159,255,.17); border-radius: 20px; background: radial-gradient(ellipse at 75% 0%, rgba(180,133,237,.17), transparent 48%), linear-gradient(120deg, #211e2b, #191722); }
