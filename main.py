@@ -8,6 +8,14 @@ from core.settings import DEFAULTS, MODELS, load_settings
 from ui.main_window import MainWindow
 
 
+def settings_path_for(root, bundled, environ=None):
+    if not bundled:
+        return Path(root) / "settings.json"
+    environment = os.environ if environ is None else environ
+    base = environment.get("LOCALAPPDATA") or str(Path.home())
+    return Path(base) / "MyVTuber" / "settings.json"
+
+
 def self_test(root, report):
     from core.animation import Animator, load_png
     result = {"ok": False}
@@ -35,17 +43,18 @@ def main():
         return self_test(root, sys.argv[2])
     app = QApplication(sys.argv)
     app.setApplicationName("MyVTuber")
+    settings_path = None
     try:
+        settings_path = settings_path_for(root, bundled)
         if bundled:
-            settings_dir = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "MyVTuber"
-            settings_dir.mkdir(parents=True, exist_ok=True)
-            settings_path = settings_dir / "settings.json"
-        else:
-            settings_path = root / "settings.json"
+            settings_path.parent.mkdir(parents=True, exist_ok=True)
         settings = load_settings(settings_path)
         window = MainWindow(root, settings, settings_path)
     except Exception as exc:
-        QMessageBox.critical(None, "MyVTuber", str(exc))
+        location = f"\nSettings file: {settings_path}" if settings_path else ""
+        QMessageBox.critical(
+            None, "MyVTuber Studio",
+            f"Could not initialize MyVTuber Studio.{location}\n\n{exc}")
         return 1
     window.show()
     return app.exec()

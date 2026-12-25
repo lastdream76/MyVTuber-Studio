@@ -47,11 +47,11 @@ See the [model guide](docs/MODEL_GUIDE.md) for instructions on preparing your ow
 ### Installation on Windows
 
 1. Download `MyVTuber_Setup.exe` from [Releases](https://github.com/lastdream76/MyVTuber-Studio/releases) when a release is available. Otherwise, build the installer using the instructions below.
-2. Run the installer and approve the administrator prompt to register the camera. Choose a folder such as `D:\\MyVTuber Studio` or use **Browse**.
-3. Open MyVTuber Studio from the desktop. In **Microphone**, select your input device and adjust the voice threshold.
-4. In **Camera**, click **Start virtual camera**. Select **MyVTuber Camera** in OBS, Discord, or Zoom.
+2. Run setup on Windows 10/11 x64. Review the project license, choose an empty folder, and select whether to install the Unity Capture virtual-camera component and shortcuts. Setup requests administrator rights for the per-machine installation and Windows camera registration.
+3. Open MyVTuber Studio from a selected shortcut. In **Microphone**, select your input device and adjust the voice threshold.
+4. If installed, click **Start virtual camera** and select **MyVTuber Camera** in OBS, Discord, or Zoom. Without the optional component, virtual-camera output is unavailable.
 
-The camera uses Unity Capture. OBS is optional. To uninstall, close the application and use **Installed apps** in Windows or run `MyVTuber_Uninstall.exe` from the installation folder.
+The camera uses the bundled Unity Capture DirectShow filter; OBS is optional. The installer displays the project's [LICENSE](LICENSE), not a separate creator-written EULA. To uninstall, close MyVTuber Studio and camera applications, then use **Installed apps** in Windows or run `MyVTuber_Uninstall.exe`. The uninstaller removes only camera registrations that it can verify belong to this installation and asks whether to keep the settings in `%LOCALAPPDATA%\MyVTuber`.
 
 ### Transparent background in OBS
 
@@ -59,7 +59,7 @@ In **Camera**, click **Copy transparent OBS URL**. Add a **Browser** source in O
 
 ### Run from source
 
-Requirements are Windows 11 x64 and Python 3.11+. You can open the project in PyCharm.
+Requirements are Windows 10/11 x64 and Python 3.11+. You can open the project in PyCharm.
 
 ```powershell
 python -m venv .venv
@@ -68,7 +68,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-If activation is unavailable, use `.\.venv\Scripts\python.exe` with the desired arguments from the project directory. Settings are saved in `settings.json`.
+If activation is unavailable, use `.\.venv\Scripts\python.exe` with the desired arguments from the project directory. Source-run settings are saved in the project-root `settings.json`; the bundled application uses `%LOCALAPPDATA%\MyVTuber\settings.json`.
 
 ### Build
 
@@ -78,7 +78,7 @@ With the environment activated, run
 .\build_release.ps1
 ```
 
-The script builds `dist/MyVTuber.exe` and `dist/MyVTuber_Setup.exe` using PyInstaller and the Windows .NET Framework compiler.
+The script builds `dist/MyVTuber.exe` and `dist/MyVTuber_Setup.exe` using PyInstaller and the .NET Framework compiler. It runs the packaged app's asset/render self-test after building the EXE. Build outputs are not code-signed unless you sign them separately with a trusted code-signing certificate.
 
 To run tests
 
@@ -86,7 +86,7 @@ To run tests
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions also runs Windows tests. Testing the actual camera and microphone requires the corresponding devices.
+GitHub Actions also runs Windows tests. Testing the actual camera and microphone requires the corresponding devices. The self-test does not install or verify a Windows camera registration.
 
 ### Publishing a release
 
@@ -142,11 +142,11 @@ Unity Capture retains its MIT license. See [THIRD_PARTY_NOTICES.txt](camera_setu
 ### Установка на Windows
 
 1. Скачай `MyVTuber_Setup.exe` из [Releases](https://github.com/lastdream76/MyVTuber-Studio/releases), когда будет опубликован выпуск. Если выпуска ещё нет, собери установщик по инструкции ниже.
-2. Запусти установщик и подтверди запрос прав администратора для регистрации камеры. Выбери папку, например `D:\\MyVTuber Studio`, или нажми **Обзор**.
-3. Открой MyVTuber Studio с рабочего стола. В разделе **Microphone** выбери микрофон и настрой порог речи.
-4. В разделе **Camera** нажми **Start virtual camera**. В OBS, Discord или Zoom выбери **MyVTuber Camera**.
+2. Запусти установщик на Windows 10/11 x64. Ознакомься с лицензией проекта, выбери пустую папку и укажи, устанавливать ли компонент виртуальной камеры Unity Capture и ярлыки. Для установки в Program Files и регистрации камеры Windows запросит права администратора.
+3. Открой MyVTuber Studio с выбранного ярлыка. В разделе **Microphone** выбери устройство ввода и настрой порог речи.
+4. Если компонент камеры установлен, нажми **Start virtual camera** и выбери **MyVTuber Camera** в OBS, Discord или Zoom. Без этого необязательного компонента виртуальный видеовыход недоступен.
 
-Камера использует Unity Capture. OBS устанавливать для работы камеры не нужно. Для удаления закрой приложение и открой **Установленные приложения** Windows или запусти `MyVTuber_Uninstall.exe` из папки установки.
+Камера использует DirectShow-фильтр Unity Capture; OBS устанавливать не нужно. Установщик показывает `LICENSE` проекта, а не отдельную придуманную лицензию. Для удаления закрой MyVTuber Studio и приложения, использующие камеру, затем открой **Установленные приложения** Windows или запусти `MyVTuber_Uninstall.exe`. Удалитель снимает только регистрацию камеры, принадлежность которой этой установке может подтвердить, и спросит, оставить ли настройки в `%LOCALAPPDATA%\MyVTuber`.
 
 ### Прозрачный фон в OBS
 
@@ -154,7 +154,7 @@ Unity Capture retains its MIT license. See [THIRD_PARTY_NOTICES.txt](camera_setu
 
 ### Запуск из исходников
 
-Нужны Windows 11 x64 и Python 3.11+. Проект можно открыть в PyCharm.
+Нужны Windows 10/11 x64 и Python 3.11+. Проект можно открыть в PyCharm.
 
 ```powershell
 python -m venv .venv
@@ -163,7 +163,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Если активация недоступна, используй `.\.venv\Scripts\python.exe` с нужными аргументами из корня проекта. Настройки сохраняются в `settings.json`.
+Если активация недоступна, используй `.\.venv\Scripts\python.exe` с нужными аргументами из корня проекта. При запуске из исходников настройки сохраняются в `settings.json` в корне проекта; установленное приложение использует `%LOCALAPPDATA%\MyVTuber\settings.json`.
 
 ### Сборка
 
@@ -173,7 +173,7 @@ python main.py
 .\build_release.ps1
 ```
 
-В `dist` появятся `MyVTuber.exe` и `MyVTuber_Setup.exe`. Скрипт использует PyInstaller и компилятор .NET Framework из Windows.
+В `dist` появятся `MyVTuber.exe` и `MyVTuber_Setup.exe`. Скрипт использует PyInstaller и компилятор .NET Framework; после сборки EXE запускается self-test ресурсов и рендеринга. Сборка не подписывается сертификатом кода автоматически.
 
 Для запуска тестов
 
@@ -181,7 +181,7 @@ python main.py
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions также запускает тесты на Windows. Проверка реальной камеры и микрофона требует соответствующих устройств.
+GitHub Actions также запускает тесты на Windows. Проверка реальной камеры и микрофона требует соответствующих устройств. Self-test не устанавливает и не проверяет регистрацию камеры Windows.
 
 ### Публикация релиза
 

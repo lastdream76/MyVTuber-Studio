@@ -108,23 +108,33 @@ class VirtualCamera:
         self.thread = None
         self.stop_event = threading.Event()
         self.error = ""
-        self.running = False
+        self._state_lock = threading.Lock()
+        self._state = "stopped"
+
+    @property
+    def state(self):
+        with self._state_lock:
+            return self._state
 
     def start(self, width, height, fps, alpha=False):
-        if self.thread and self.thread.is_alive():
-            return
-        self.stop_event = threading.Event()
-        self.error = ""
-        self.running = False
-        self.thread = threading.Thread(target=self._run, args=(width, height, fps, alpha), daemon=True)
-        self.thread.start()
+        with self._state_lock:
+            if self.thread and self.thread.is_alive():
+                return False
+            self.stop_event = threading.Event()
+            self.error = ""
+            self._state = "starting"
+            self.thread = threading.Thread(
+                target=self._run, args=(width, height, fps, alpha), daemon=True)
+            self.thread.start()
+            return True
 
     def _run(self, width, height, fps, alpha=False):
         try:
             fmt = pyvirtualcam.PixelFormat.RGBA if alpha else pyvirtualcam.PixelFormat.RGB
             with pyvirtualcam.Camera(width=width, height=height, fps=fps, backend="unitycapture",
                                      device="MyVTuber Camera", fmt=fmt) as cam:
-                self.running = True
+                with self._state_lock:
+                    self._state = "stopping" if self.stop_event.is_set() else "running"
                 black = np.zeros((height, width, 4 if alpha else 3), dtype=np.uint8)
                 previous, rgb = None, black
                 while not self.stop_event.is_set():
@@ -141,11 +151,20 @@ class VirtualCamera:
                 cam.send(black)
         except Exception as exc:
             message = str(exc)
-            self.error = (f"Install MyVTuber Camera first. {message}"
-                          if "registered" in message.lower() else message)
+            if "registered" in message.lower() or "no camera" in message.lower():
+                self.error = (
+                    "MyVTuber Camera is not registered. Run MyVTuber_Setup.exe and "
+                    "install the virtual camera component. Details: " + message)
+            else:
+                self.error = "Could not connect to MyVTuber Camera: " + message
         finally:
-            self.running = False
+            with self._state_lock:
+                self._state = "stopped"
 
     def stop(self):
-        self.stop_event.set()
+        with self._state_lock:
+            self.stop_event.set()
+            if self.thread and self.thread.is_alive():
+                if self._state != "stopped":
+                    self._state = "stopping"
 
