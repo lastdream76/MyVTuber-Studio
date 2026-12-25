@@ -28,9 +28,20 @@ try {
 
     $project = Join-Path $sourceRoot.FullName "Source\UnityCaptureFilter.vcxproj"
     $msbuild = (Get-Command msbuild.exe -ErrorAction Stop).Source
+    $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
+    if (-not (Test-Path -LiteralPath $vswhere)) { throw "Visual Studio locator (vswhere.exe) is missing." }
+    $installation = & $vswhere -latest -products * -requires Microsoft.Component.VC.Tools.x86.x64 -property installationPath
+    if (-not $installation) { throw "Visual Studio C++ x86/x64 build tools are required." }
+    $toolsets = Get-ChildItem -LiteralPath (Join-Path $installation "MSBuild\Microsoft\VC") -Directory |
+        Where-Object {
+            Test-Path -LiteralPath (Join-Path $_.FullName ("Platforms\Win32\PlatformToolsets\" + $_.Name + "\Toolset.props"))
+        } |
+        Sort-Object { [int]($_.Name -replace "^v", "") } -Descending
+    if (-not $toolsets) { throw "No installed Visual Studio C++ platform toolset was found." }
+    $platformToolset = $toolsets[0].Name
     New-Item -ItemType Directory -Force $output | Out-Null
     foreach ($platform in @("x64", "Win32")) {
-        & $msbuild $project /nologo /m "/p:Configuration=Release" ("/p:Platform=" + $platform)
+        & $msbuild $project /nologo /m "/p:Configuration=Release" ("/p:Platform=" + $platform) ("/p:PlatformToolset=" + $platformToolset)
         if ($LASTEXITCODE -ne 0) { throw "Unity Capture $platform build failed." }
 
         $name = if ($platform -eq "x64") { "UnityCaptureFilter64.dll" } else { "UnityCaptureFilter32.dll" }
