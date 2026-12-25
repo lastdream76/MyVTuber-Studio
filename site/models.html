@@ -1,75 +1,79 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171522">
-  <meta name="description" content="Пошаговая инструкция: нарисуй два PNG-состояния и подключи свою модель в MyVTuber Studio.">
-  <title>Своя PNG-модель — MyVTuber Studio</title>
+  <meta name="description" content="Learn how to make two PNG character states and load your custom model in MyVTuber Studio." data-i18n-content="meta.models">
+  <title>Make a Custom PNG Model — MyVTuber Studio</title>
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
+  <script src="language.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="MyVTuber Studio — главная">
+    <a class="brand" href="./" aria-label="MyVTuber Studio — home">
       <span class="brand-mark" aria-hidden="true">M</span>
       <span>MyVTuber <span class="brand-light">Studio</span></span>
     </a>
-    <nav aria-label="Главная навигация">
-      <a class="nav-link active" href="models.html" aria-current="page">Своя модель</a>
-      <a class="nav-link" href="https://github.com/lastdream76/MyVTuber-Studio">GitHub</a>
-      <a class="button button-small" href="https://github.com/lastdream76/MyVTuber-Studio/releases/latest/download/MyVTuber_Setup.exe">Скачать</a>
+    <nav aria-label="Main navigation" data-i18n-aria-label="nav.aria">
+      <a class="nav-link active" href="models.html" aria-current="page" data-i18n="nav.models">Custom model</a>
+      <a class="nav-link" href="https://github.com/lastdream76/MyVTuber-Studio" data-i18n="nav.github">GitHub</a>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language to Russian">
+        <span aria-hidden="true">文A</span><span id="language-label">Русский</span>
+      </button>
+      <a class="button button-small" href="https://github.com/lastdream76/MyVTuber-Studio/releases/latest/download/MyVTuber_Setup.exe" data-i18n="button.download">Download</a>
     </nav>
   </header>
 
   <main class="guide-main">
     <section class="guide-hero">
-      <a class="back-link" href="./"><span aria-hidden="true">←</span> На главную</a>
-      <p class="eyebrow">ТВОЙ ПЕРСОНАЖ — ТВОИ ПРАВИЛА</p>
-      <h1>Сделай свою<br><span class="gradient-text">PNG-модель</span></h1>
-      <p class="hero-lead">Нужны всего два изображения: спокойное и говорящее. Вот как подготовить их и загрузить в MyVTuber Studio.</p>
+      <a class="back-link" href="./"><span aria-hidden="true">←</span> <span data-i18n="guide.back">Back to home</span></a>
+      <p class="eyebrow" data-i18n="guide.eyebrow">YOUR CHARACTER, YOUR WAY</p>
+      <h1><span data-i18n="guide.title.first">Make your own</span><br><span class="gradient-text" data-i18n="guide.title.second">PNG model</span></h1>
+      <p class="hero-lead" data-i18n="guide.lead">You only need two images: one idle, one talking. Here’s how to prepare them and load your model into MyVTuber Studio.</p>
       <div class="guide-preview">
-        <figure><img src="assets/chibi-idle.png" alt="Пример idle — рот закрыт"><figcaption><span class="state-dot"></span> idle.png <small>рот закрыт</small></figcaption></figure>
+        <figure><img src="assets/chibi-idle.png" alt="Example idle image with a closed mouth" data-i18n-alt="guide.idle.alt"><figcaption><span class="state-dot"></span><span>idle.png</span><small data-i18n="guide.idle.caption">mouth closed</small></figcaption></figure>
         <span class="pair-arrow" aria-hidden="true">→</span>
-        <figure><img src="assets/chibi-talking.png" alt="Пример talking — рот открыт"><figcaption><span class="state-dot state-active"></span> talking.png <small>рот открыт</small></figcaption></figure>
+        <figure><img src="assets/chibi-talking.png" alt="Example talking image with an open mouth" data-i18n-alt="guide.talking.alt"><figcaption><span class="state-dot state-active"></span><span>talking.png</span><small data-i18n="guide.talking.caption">mouth open</small></figcaption></figure>
       </div>
     </section>
 
-    <section class="tutorial" aria-label="Пошаговая инструкция">
+    <section class="tutorial" aria-label="Step-by-step tutorial" data-i18n-aria-label="guide.steps.aria">
       <article class="tutorial-step">
         <span class="step-number">01</span>
-        <div><h2>Нарисуй два состояния</h2><p>Создай один PNG с закрытым ртом и второй — с открытым. Можно рисовать в любом графическом редакторе, который сохраняет прозрачные PNG.</p><div class="tip"><strong>Подсказка</strong> Скопируй первый рисунок и измени только рот — так персонаж не будет «прыгать» при переключении.</div></div>
+        <div><h2 data-i18n="guide.step1.title">Draw two expressions</h2><p data-i18n="guide.step1.body">Create one PNG with a closed mouth and another with an open mouth. Use any drawing app that can export transparent PNGs.</p><div class="tip"><strong data-i18n="guide.tip.label">Tip</strong><span data-i18n="guide.step1.tip">Duplicate the first drawing and change only the mouth. This keeps your character from jumping when it talks.</span></div></div>
       </article>
       <article class="tutorial-step">
         <span class="step-number">02</span>
-        <div><h2>Совмести холсты</h2><p>У обоих файлов должны быть одинаковые ширина и высота. Персонаж должен находиться в одном месте, одного размера и масштаба. Меняться должна только область рта.</p><p>Для начала попробуй холст <strong>800 × 800</strong> или <strong>800 × 1200</strong>. Оставь прозрачный фон вокруг персонажа — PNG с альфа-каналом поддерживается.</p></div>
+        <div><h2 data-i18n="guide.step2.title">Line up both canvases</h2><p data-i18n="guide.step2.body">Both files must have the same width and height. Keep the character in the same place, at the same size and scale. Only the mouth should change.</p><p><span data-i18n="guide.step2.size.before">Try a</span> <strong data-i18n="guide.step2.size">800 × 800</strong> <span data-i18n="guide.step2.size.after">or</span> <strong>800 × 1200</strong> <span data-i18n="guide.step2.alpha">canvas to start. Keep the background transparent — PNG alpha is supported.</span></p></div>
       </article>
       <article class="tutorial-step">
         <span class="step-number">03</span>
-        <div><h2>Сохрани правильно</h2><p>Экспортируй оба изображения как PNG, RGB или RGBA, 8 бит на канал. Назови их, например, <code>my-idle.png</code> и <code>my-talking.png</code>, и положи рядом в папку, которую не будешь перемещать.</p><p>Если переместить файлы после загрузки, выбери их снова: программа хранит путь к изображениям в настройках.</p></div>
+        <div><h2 data-i18n="guide.step3.title">Export your images</h2><p data-i18n="guide.step3.body">Export both images as 8-bit RGB or RGBA PNGs. Give them clear names, such as</p><p><code>my-idle.png</code> <span data-i18n="guide.step3.and">and</span> <code>my-talking.png</code><span data-i18n="guide.step3.folder">, then save them together in a folder you won’t move.</span></p><p data-i18n="guide.step3.paths">MyVTuber Studio saves the image paths in your settings. If you move the files, load them again.</p></div>
       </article>
       <article class="tutorial-step">
         <span class="step-number">04</span>
-        <div><h2>Загрузи пару в приложение</h2><p>Открой вкладку <strong>Character</strong> и нажми <strong>Load VTuber pair…</strong>. Сначала выбери PNG с закрытым ртом, затем — с открытым. Проверь персонажа в предпросмотре.</p><div class="tip"><strong>Если что-то не так</strong> Проверь, что оба файла читаются, имеют одинаковый размер холста и сохранены в 8-битном PNG.</div></div>
+        <div><h2 data-i18n="guide.step4.title">Load your model</h2><p><span data-i18n="guide.step4.before">Open the</span> <strong>Character</strong> <span data-i18n="guide.step4.middle">tab and click</span> <strong>Load VTuber pair…</strong><span data-i18n="guide.step4.after">. Choose the closed-mouth image first, then the open-mouth image. Check the live preview.</span></p><div class="tip"><strong data-i18n="guide.tip.label">If something looks wrong</strong><span data-i18n="guide.step4.tip">Make sure both files open correctly, have the same canvas size, and are saved as 8-bit PNGs.</span></div></div>
       </article>
       <article class="tutorial-step">
         <span class="step-number">05</span>
-        <div><h2>Настрой голос и выход</h2><p>Во вкладке <strong>Microphone</strong> выбери микрофон и отрегулируй <strong>Voice threshold</strong>, пока рот не начнёт переключаться от твоего голоса.</p><p>Чтобы вывести персонажа в OBS, открой <strong>Camera</strong>, запусти виртуальную камеру и выбери <strong>MyVTuber Camera</strong> в списке устройств захвата.</p></div>
+        <div><h2 data-i18n="guide.step5.title">Set up your voice and camera</h2><p><span data-i18n="guide.step5.before">In</span> <strong>Microphone</strong><span data-i18n="guide.step5.middle">, select your mic and adjust</span> <strong>Voice threshold</strong> <span data-i18n="guide.step5.after">until your character’s mouth moves when you speak.</span></p><p><span data-i18n="guide.step5.camera.before">To use OBS, open</span> <strong>Camera</strong><span data-i18n="guide.step5.camera.middle">, start the virtual camera, and select</span> <strong>MyVTuber Camera</strong> <span data-i18n="guide.step5.camera.after">as your video source.</span></p></div>
       </article>
     </section>
 
     <section class="guide-cta">
-      <div><p class="eyebrow">ГОТОВ ПОПРОБОВАТЬ?</p><h2>Сначала установи студию</h2><p>Виртуальная камера — необязательный компонент установщика.</p></div>
-      <a class="button" href="https://github.com/lastdream76/MyVTuber-Studio/releases/latest/download/MyVTuber_Setup.exe">Скачать установщик <span aria-hidden="true">↓</span></a>
+      <div><p class="eyebrow" data-i18n="guide.cta.eyebrow">READY TO TRY IT?</p><h2 data-i18n="guide.cta.title">Install the studio first</h2><p data-i18n="guide.cta.body">The virtual camera is an optional installer component.</p></div>
+      <a class="button" href="https://github.com/lastdream76/MyVTuber-Studio/releases/latest/download/MyVTuber_Setup.exe"><span data-i18n="button.setup">Download the installer</span> <span aria-hidden="true">↓</span></a>
     </section>
-    <p class="guide-license">Подробнее о настройке камеры и прозрачном выводе — в <a href="https://github.com/lastdream76/MyVTuber-Studio/blob/main/README.md">README проекта</a>.</p>
+    <p class="guide-license"><span data-i18n="guide.readme.before">For camera setup and transparent output, see the</span> <a href="https://github.com/lastdream76/MyVTuber-Studio/blob/main/README.md" data-i18n="guide.readme">project README</a>.</p>
   </main>
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">M</span><span>MyVTuber <span class="brand-light">Studio</span></span></a>
-    <span>Создан для твоего следующего эфира.</span>
-    <a href="https://github.com/lastdream76/MyVTuber-Studio">GitHub <span aria-hidden="true">↗</span></a>
+    <span data-i18n="footer.tagline">Made for your next stream.</span>
+    <a href="https://github.com/lastdream76/MyVTuber-Studio"><span data-i18n="nav.github">GitHub</span> <span aria-hidden="true">↗</span></a>
   </footer>
 </body>
 </html>

@@ -1,6 +1,7 @@
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 from urllib.parse import urlparse
 
 
@@ -13,9 +14,11 @@ class PageLinks(HTMLParser):
         super().__init__()
         self.references = []
         self.ids = set()
+        self.tags = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        self.tags.append((tag, attributes))
         if "id" in attributes:
             self.ids.add(attributes["id"])
         for key in ("href", "src"):
@@ -69,8 +72,39 @@ class SiteTests(unittest.TestCase):
 
     def test_custom_model_tutorial_matches_app_requirements(self):
         content = (SITE / "models.html").read_text(encoding="utf-8")
-        for requirement in ("800 × 800", "8-бит", "одинаковые", "Load VTuber pair", "Voice threshold"):
+        script = (SITE / "language.js").read_text(encoding="utf-8")
+        for requirement in ("800 × 800", "8-bit", "Load VTuber pair", "Voice threshold"):
             self.assertIn(requirement, content)
+        for requirement in ("select your mic and adjust", "выбери микрофон и настрой"):
+            self.assertIn(requirement, script)
+        for requirement in ("800 × 800", "8-бит", "одинаковые", "Загрузи модель"):
+            self.assertIn(requirement, script)
+
+    def test_bilingual_pages_have_complete_translations_and_toggle(self):
+        script = (SITE / "language.js").read_text(encoding="utf-8")
+        english, russian = script.split("  ru: {", 1)
+        key_pattern = re.compile(r'^\s*"([^"]+)":', re.MULTILINE)
+        english_keys = set(key_pattern.findall(english))
+        russian_keys = set(key_pattern.findall(russian))
+        self.assertEqual(english_keys, russian_keys)
+
+        for page_name in ("index.html", "models.html"):
+            content = (SITE / page_name).read_text(encoding="utf-8")
+            parser = PageLinks()
+            parser.feed(content)
+            attributes = [dict(attrs) for _, attrs in parser.tags]
+            page_keys = {
+                value
+                for attrs in attributes
+                for name, value in attrs.items()
+                if name in (
+                    "data-i18n", "data-i18n-alt", "data-i18n-aria-label",
+                    "data-i18n-content")
+            }
+            self.assertTrue(page_keys <= english_keys, page_keys - english_keys)
+            self.assertIn('<html lang="en">', content)
+            self.assertIn('id="language-toggle"', content)
+            self.assertIn("language.js", content)
 
 
 if __name__ == "__main__":
