@@ -56,6 +56,15 @@ class SiteTests(unittest.TestCase):
             self.assertIn(DOWNLOAD, content)
         self.assertNotIn("MyVTuber.exe", (SITE / "index.html").read_text(encoding="utf-8"))
 
+    def test_bug_report_links_are_available_on_both_pages(self):
+        discord = "https://discord.gg/qS9nBYCm4w"
+        issues = "https://github.com/lastdream76/MyVTuber-Studio/issues/new?template=bug_report.md"
+        for page_name in ("index.html", "models.html"):
+            content = (SITE / page_name).read_text(encoding="utf-8")
+            self.assertIn(discord, content)
+            self.assertIn(issues, content)
+            self.assertIn('data-i18n="footer.support"', content)
+
     def test_site_and_application_use_the_same_chibi_icon(self):
         root = SITE.parent
         app_icon = root / "assets" / "app.ico"
@@ -73,12 +82,22 @@ class SiteTests(unittest.TestCase):
     def test_custom_model_tutorial_matches_app_requirements(self):
         content = (SITE / "models.html").read_text(encoding="utf-8")
         script = (SITE / "language.js").read_text(encoding="utf-8")
-        for requirement in ("800 × 800", "8-bit", "Load VTuber pair", "Voice threshold"):
+        for requirement in (
+            "Make your own", "Draw two expressions", "Line up both canvases",
+            "Load your model", "Set up your voice and camera", "800 × 800",
+            "8-bit", "Load VTuber pair", "Voice threshold",
+        ):
             self.assertIn(requirement, content)
         for requirement in ("select your mic and adjust", "выбери микрофон и настрой"):
             self.assertIn(requirement, script)
-        for requirement in ("800 × 800", "8-бит", "одинаковые", "Загрузи модель"):
+        for requirement in (
+            "Нарисуй два состояния", "Совмести холсты", "800 × 800",
+            "8-бит", "одинаковые", "Загрузи модель",
+            "Настрой голос и камеру",
+        ):
             self.assertIn(requirement, script)
+        for requirement in ("Make your own", "Draw two expressions", "Load your model"):
+            self.assertIn(requirement, content)
 
     def test_bilingual_pages_have_complete_translations_and_toggle(self):
         script = (SITE / "language.js").read_text(encoding="utf-8")
@@ -113,11 +132,16 @@ class SiteTests(unittest.TestCase):
         self.assertIn("PNG-персонажи", script)
         for old_phrase in (
             "Your character.", "Your stream.", "One canvas. Two expressions.",
-            "Your story.", "Твой персонаж.", "Твой эфир.",
+            "Your story.", "See you on stream?", "Твой персонаж.", "Твой эфир.",
+            "Увидимся в эфире?",
             "Один холст. Два состояния.", "Твоя история.",
         ):
             self.assertNotIn(old_phrase, home)
             self.assertNotIn(old_phrase, script)
+        self.assertIn("Install MyVTuber Studio", home)
+        self.assertIn("PNG character", script)
+        self.assertIn("Установи MyVTuber Studio", script)
+        self.assertIn("PNG-персонажа", script)
         self.assertNotIn("models.caption", home)
 
 
