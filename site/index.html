@@ -1,97 +1,102 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171522">
-  <meta name="description" content="MyVTuber Studio — бесплатная студия PNGTuber для Windows с анимацией по голосу и виртуальной камерой.">
-  <title>MyVTuber Studio — оживи своего персонажа</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="MyVTuber Studio is a Windows PNGTuber app with voice-reactive animation and a virtual camera." data-i18n-content="meta.home">
+  <title>MyVTuber Studio — Bring your character to life</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
+  <script src="language.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="MyVTuber Studio — главная">
+    <a class="brand" href="./" aria-label="MyVTuber Studio — home">
       <span class="brand-mark" aria-hidden="true">M</span>
       <span>MyVTuber <span class="brand-light">Studio</span></span>
     </a>
-    <nav aria-label="Главная навигация">
-      <a class="nav-link" href="models.html">Своя модель</a>
-      <a class="nav-link" href="https://github.com/lastdream76/MyVTuber-Studio">GitHub</a>
-      <a class="button button-small" href="https://github.com/lastdream76/MyVTuber-Studio/releases/latest/download/MyVTuber_Setup.exe">Скачать для Windows</a>
+    <nav aria-label="Main navigation" data-i18n-aria-label="nav.aria">
+      <a class="nav-link" href="models.html" data-i18n="nav.models">Custom model</a>
+      <a class="nav-link" href="https://github.com/lastdream76/MyVTuber-Studio" data-i18n="nav.github">GitHub</a>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language to Russian">
+        <span aria-hidden="true">文A</span><span id="language-label">Русский</span>
+      </button>
+      <a class="button button-small" href="https://github.com/lastdream76/MyVTuber-Studio/releases/latest/download/MyVTuber_Setup.exe" data-i18n="button.download">Download for Windows</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> PNGTuber для Windows</p>
-        <h1>Твой персонаж.<br><span class="gradient-text">Твой эфир.</span></h1>
-        <p class="hero-lead">Оживи PNG-персонажа голосом и выведи его в OBS, Discord или Zoom — без сложной настройки.</p>
+        <p class="eyebrow"><span class="status-dot"></span><span data-i18n="home.eyebrow">PNGTuber for Windows</span></p>
+        <h1><span data-i18n="home.title.first">Your character.</span><br><span class="gradient-text" data-i18n="home.title.second">Your stream.</span></h1>
+        <p class="hero-lead" data-i18n="home.lead">Bring your PNG character to life with your voice and send it to OBS, Discord, or Zoom — no complicated setup required.</p>
         <div class="hero-actions">
           <a class="button" href="https://github.com/lastdream76/MyVTuber-Studio/releases/latest/download/MyVTuber_Setup.exe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
-            Скачать установщик
+            <span data-i18n="button.setup">Download the installer</span>
           </a>
-          <a class="button button-secondary" href="models.html">Как сделать свою модель <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="models.html"><span data-i18n="button.tutorial">How to make your own model</span> <span aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-note">Windows 10/11 · x64 · Установщик включает приложение и виртуальную камеру</p>
+        <p class="hero-note" data-i18n="home.note">Windows 10/11 · x64 · Installer includes the app and optional virtual camera</p>
       </div>
       <div class="hero-art">
         <div class="art-glow"></div>
         <div class="art-card">
-          <div class="art-top"><span>MYVTUBER / LIVE PREVIEW</span><span class="live"><i></i> LIVE</span></div>
-          <img src="assets/chibi-idle.png" alt="Пример PNG-персонажа MyVTuber Studio">
-          <div class="art-bottom"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Слушаю микрофон</span></div>
+          <div class="art-top"><span data-i18n="home.preview">MYVTUBER / LIVE PREVIEW</span><span class="live"><i></i> LIVE</span></div>
+          <img src="assets/chibi-idle.png" alt="Example MyVTuber PNG character" data-i18n-alt="home.character.alt">
+          <div class="art-bottom"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="home.listening">Listening to your mic</span></div>
         </div>
-        <div class="float-tag tag-voice"><span>♫</span> Реакция на голос</div>
-        <div class="float-tag tag-camera"><span>◉</span> Виртуальная камера</div>
+        <div class="float-tag tag-voice"><span>♫</span><span data-i18n="home.voice">Voice-reactive</span></div>
+        <div class="float-tag tag-camera"><span>◉</span><span data-i18n="home.camera">Virtual camera</span></div>
       </div>
     </section>
 
-    <section class="feature-strip" aria-label="Ключевые возможности">
+    <section class="feature-strip" aria-label="Key features" data-i18n-aria-label="home.features.aria">
       <article class="feature">
         <span class="feature-icon">◖</span>
-        <div><h2>Два PNG — и готово</h2><p>Закрытый и открытый рот. Остальное приложение анимирует само.</p></div>
+        <div><h2 data-i18n="feature.png.title">Just two PNGs</h2><p data-i18n="feature.png.body">One closed-mouth image and one open-mouth image. The app animates the rest.</p></div>
       </article>
       <article class="feature">
         <span class="feature-icon">⌁</span>
-        <div><h2>Голос задаёт ритм</h2><p>Персонаж реагирует на микрофон в живом предпросмотре.</p></div>
+        <div><h2 data-i18n="feature.voice.title">Moves with your voice</h2><p data-i18n="feature.voice.body">Your character reacts to your microphone in a live preview.</p></div>
       </article>
       <article class="feature">
         <span class="feature-icon">◉</span>
-        <div><h2>Готов к эфиру</h2><p>Виртуальная камера для OBS, Discord и других приложений.</p></div>
+        <div><h2 data-i18n="feature.camera.title">Ready to go live</h2><p data-i18n="feature.camera.body">Virtual camera output for OBS, Discord, and other apps.</p></div>
       </article>
     </section>
 
     <section class="models-section">
       <div class="section-heading">
-        <p class="eyebrow">ТВОЙ ОБРАЗ</p>
-        <h2>Начни со своего персонажа</h2>
-        <p>Используй встроенного чибика, рисованную модель или загрузи собственную пару PNG.</p>
+        <p class="eyebrow" data-i18n="models.eyebrow">MAKE IT YOURS</p>
+        <h2 data-i18n="models.title">Start with your own character</h2>
+        <p data-i18n="models.lead">Use the built-in chibi, choose the hand-drawn model, or load your own pair of PNGs.</p>
       </div>
       <div class="model-pair">
-        <figure><img src="assets/chibi-idle.png" alt="Чибик с закрытым ртом"><figcaption><span class="state-dot"></span> Тишина</figcaption></figure>
-        <figure><img src="assets/chibi-talking.png" alt="Чибик с открытым ртом"><figcaption><span class="state-dot state-active"></span> Говорит</figcaption></figure>
-        <div class="model-caption"><span class="caption-line"></span><p>Один холст. Два состояния. <strong>Твоя история.</strong></p></div>
+        <figure><img src="assets/chibi-idle.png" alt="Chibi with a closed mouth" data-i18n-alt="models.idle.alt"><figcaption><span class="state-dot"></span><span data-i18n="models.quiet">Quiet</span></figcaption></figure>
+        <figure><img src="assets/chibi-talking.png" alt="Chibi with an open mouth" data-i18n-alt="models.talking.alt"><figcaption><span class="state-dot state-active"></span><span data-i18n="models.talking">Talking</span></figcaption></figure>
+        <div class="model-caption"><span class="caption-line"></span><p><span data-i18n="models.caption.first">One canvas. Two expressions.</span> <strong data-i18n="models.caption.second">Your story.</strong></p></div>
       </div>
-      <a class="text-link" href="models.html">Открыть инструкцию по своей модели <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="models.html"><span data-i18n="models.link">Read the custom model tutorial</span> <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="install-banner">
-      <div><p class="eyebrow">НАЧАТЬ ПРОСТО</p><h2>Увидимся в эфире?</h2><p>Установи MyVTuber Studio и подключи своего персонажа.</p></div>
-      <a class="button" href="https://github.com/lastdream76/MyVTuber-Studio/releases/latest/download/MyVTuber_Setup.exe">Скачать установщик <span aria-hidden="true">↓</span></a>
+      <div><p class="eyebrow" data-i18n="cta.eyebrow">GETTING STARTED IS EASY</p><h2 data-i18n="cta.title">See you on stream?</h2><p data-i18n="cta.body">Install MyVTuber Studio and bring your character along.</p></div>
+      <a class="button" href="https://github.com/lastdream76/MyVTuber-Studio/releases/latest/download/MyVTuber_Setup.exe"><span data-i18n="button.setup">Download the installer</span> <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="small-print">
-      <p>Для Windows 10/11 x64. При установке можно выбрать виртуальную камеру и ярлыки. Установщик запрашивает права администратора для установки приложения и регистрации камеры. Программа распространяется на условиях <a href="https://github.com/lastdream76/MyVTuber-Studio/blob/main/LICENSE">лицензии проекта</a> для некоммерческого использования. Исходный код — на <a href="https://github.com/lastdream76/MyVTuber-Studio">GitHub</a>.</p>
+      <p><span data-i18n="legal.before">For Windows 10/11 x64. Choose whether to install the virtual camera and shortcuts. Setup requests administrator rights to install the app and register the camera. The project is licensed for non-commercial use under the</span> <a href="https://github.com/lastdream76/MyVTuber-Studio/blob/main/LICENSE" data-i18n="legal.license">project license</a><span data-i18n="legal.after">. Browse the source code on</span> <a href="https://github.com/lastdream76/MyVTuber-Studio">GitHub</a>.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">M</span><span>MyVTuber <span class="brand-light">Studio</span></span></a>
-    <span>Создан для твоего следующего эфира.</span>
-    <a href="https://github.com/lastdream76/MyVTuber-Studio">GitHub <span aria-hidden="true">↗</span></a>
+    <span data-i18n="footer.tagline">Made for your next stream.</span>
+    <a href="https://github.com/lastdream76/MyVTuber-Studio"><span data-i18n="nav.github">GitHub</span> <span aria-hidden="true">↗</span></a>
   </footer>
 </body>
 </html>
