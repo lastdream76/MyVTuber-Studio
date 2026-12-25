@@ -53,7 +53,8 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Unity Capture $platform build failed." }
 
         $name = if ($platform -eq "x64") { "UnityCaptureFilter64.dll" } else { "UnityCaptureFilter32.dll" }
-        $built = Join-Path $sourceRoot.FullName ("Source\Build\Release-" + $name + "\" + $name)
+        $targetName = [IO.Path]::GetFileNameWithoutExtension($name)
+        $built = Join-Path $sourceRoot.FullName ("Source\Build\Release-" + $targetName + "\" + $name)
         if (-not (Test-Path -LiteralPath $built)) { throw "Expected build output is missing: $built" }
         Copy-Item -LiteralPath $built -Destination (Join-Path $output $name) -Force
         Write-Host "Built $name with ARGB32 listed before RGB24."
