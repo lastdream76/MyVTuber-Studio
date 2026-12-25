@@ -56,6 +56,15 @@ class SiteTests(unittest.TestCase):
             self.assertIn(DOWNLOAD, content)
         self.assertNotIn("MyVTuber.exe", (SITE / "index.html").read_text(encoding="utf-8"))
 
+    def test_bug_report_links_are_available_on_both_pages(self):
+        discord = "https://discord.gg/qS9nBYCm4w"
+        issues = "https://github.com/lastdream76/MyVTuber-Studio/issues/new?template=bug_report.md"
+        for page_name in ("index.html", "models.html"):
+            content = (SITE / page_name).read_text(encoding="utf-8")
+            self.assertIn(discord, content)
+            self.assertIn(issues, content)
+            self.assertIn('data-i18n="footer.support"', content)
+
     def test_site_and_application_use_the_same_chibi_icon(self):
         root = SITE.parent
         app_icon = root / "assets" / "app.ico"
@@ -87,6 +96,8 @@ class SiteTests(unittest.TestCase):
             "Настрой голос и камеру",
         ):
             self.assertIn(requirement, script)
+        for requirement in ("Make your own", "Draw two expressions", "Load your model"):
+            self.assertIn(requirement, content)
 
     def test_bilingual_pages_have_complete_translations_and_toggle(self):
         script = (SITE / "language.js").read_text(encoding="utf-8")
