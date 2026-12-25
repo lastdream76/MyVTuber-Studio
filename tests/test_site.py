@@ -53,6 +53,20 @@ class SiteTests(unittest.TestCase):
             self.assertIn(DOWNLOAD, content)
         self.assertNotIn("MyVTuber.exe", (SITE / "index.html").read_text(encoding="utf-8"))
 
+    def test_site_and_application_use_the_same_chibi_icon(self):
+        root = SITE.parent
+        app_icon = root / "assets" / "app.ico"
+        site_ico = SITE / "assets" / "favicon.ico"
+        site_png = SITE / "assets" / "favicon.png"
+        self.assertEqual(app_icon.read_bytes(), site_ico.read_bytes())
+        self.assertEqual(site_ico.read_bytes()[:4], b"\x00\x00\x01\x00")
+        self.assertGreaterEqual(int.from_bytes(site_ico.read_bytes()[4:6], "little"), 6)
+        self.assertEqual(site_png.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+        for page_name in ("index.html", "models.html"):
+            content = (SITE / page_name).read_text(encoding="utf-8")
+            self.assertIn("assets/favicon.ico", content)
+            self.assertIn("assets/favicon.png", content)
+
     def test_custom_model_tutorial_matches_app_requirements(self):
         content = (SITE / "models.html").read_text(encoding="utf-8")
         for requirement in ("800 × 800", "8-бит", "одинаковые", "Load VTuber pair", "Voice threshold"):
