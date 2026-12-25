@@ -24,6 +24,8 @@ class OutputTests(unittest.TestCase):
             with urlopen(f"http://127.0.0.1:{port}/frame.png", timeout=5) as response:
                 data = np.frombuffer(response.read(), dtype=np.uint8)
             decoded = cv2.imdecode(data, cv2.IMREAD_UNCHANGED)
+            self.assertEqual(decoded.shape[2], 4)
+            self.assertEqual(decoded[0, 0, 3], 0)
             self.assertEqual(tuple(decoded[1, 2]), (0, 0, 255, 128))
         finally:
             output.stop()

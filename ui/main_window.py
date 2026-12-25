@@ -162,8 +162,11 @@ class MainWindow(QMainWindow):
         self.form.addRow("FPS", self.fps)
         self.resolution.currentIndexChanged.connect(self.camera_format)
         self.fps.currentIndexChanged.connect(self.camera_format)
-        self.alpha_box = self.check("Transparent output (ARGB)", "camera_alpha")
-        self.note("Install MyVTuber Camera once using the separate camera setup package. Transparent output requires a compatible receiver.")
+        self.alpha_box = self.check("Send ARGB through virtual camera (compatible receivers only)", "camera_alpha")
+        self.note(
+            "For a transparent OBS background, add a Browser source and paste this URL. "
+            "Browser output already includes transparency. The ARGB checkbox only affects "
+            "MyVTuber Camera, which requires a compatible receiver.")
         url = f"http://127.0.0.1:{self.s['port']}/"
         self.form.addRow(QLabel(url))
         copy = QPushButton("Copy transparent OBS URL")

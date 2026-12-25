@@ -93,9 +93,10 @@ class SiteTests(unittest.TestCase):
         for requirement in (
             "Нарисуй два состояния", "Совмести холсты", "800 × 800",
             "8-бит", "одинаковые", "Загрузи модель",
-            "Настрой голос и камеру",
+            "Настрой голос и камеру", "Чтобы фон в OBS был прозрачным",
         ):
             self.assertIn(requirement, script)
+        self.assertIn("For a transparent OBS background", content)
         for requirement in ("Make your own", "Draw two expressions", "Load your model"):
             self.assertIn(requirement, content)
 
