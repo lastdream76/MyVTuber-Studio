@@ -48,6 +48,8 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(anim.mouth)
         self.assertEqual(frame.shape, (240, 320, 4))
         self.assertEqual(frame.dtype, np.uint8)
+        self.assertTrue(np.any(frame[:, :, 3] == 0))
+        self.assertTrue(np.any(frame[:, :, 3] == 255))
         s.update(mic_enabled=False)
         anim.render(s, 0)
         self.assertFalse(anim.mouth)

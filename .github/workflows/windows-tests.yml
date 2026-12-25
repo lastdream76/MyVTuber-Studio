@@ -5,6 +5,13 @@ on:
   pull_request:
 
 jobs:
+  camera-driver:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: microsoft/setup-msbuild@v2
+      - run: .\camera_setup\BuildUnityCapture.ps1
+
   test:
     runs-on: windows-latest
     strategy:

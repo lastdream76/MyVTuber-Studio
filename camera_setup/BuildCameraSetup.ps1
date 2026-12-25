@@ -8,9 +8,15 @@ $license = Join-Path $root "launcher\license.html"
 if (-not (Test-Path -LiteralPath $license)) { throw "The project license page is missing." }
 $build = Join-Path $dist "camera-build"
 New-Item -ItemType Directory -Force $build | Out-Null
+$cameraBuild = $build
 $compiler = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if (-not (Test-Path -LiteralPath $compiler)) {
     throw ".NET Framework 4.x x64 compiler (csc.exe) is required to build the installer."
+}
+foreach ($file in @("UnityCaptureFilter64.dll", "UnityCaptureFilter32.dll")) {
+    if (-not (Test-Path -LiteralPath (Join-Path $cameraBuild $file))) {
+        throw "Build the patched Unity Capture filters before packaging the installer."
+    }
 }
 $versionText = Get-Content -LiteralPath (Join-Path $root "core\version.py") -Raw
 if ($versionText -notmatch '(?m)^VERSION = "(\d+\.\d+\.\d+)"') { throw "Invalid project version." }
@@ -33,7 +39,7 @@ if ($LASTEXITCODE -ne 0) { throw "Uninstaller compilation failed." }
 $argsList = $common + @(("/out:" + (Join-Path $dist "MyVTuber_Setup.exe")),
     ("/resource:" + $uninstaller + ",MyVTuber_Uninstall.exe"))
 foreach ($file in @("UnityCaptureFilter64.dll", "UnityCaptureFilter32.dll")) {
-    $argsList += "/resource:" + (Join-Path $camera $file) + "," + $file
+    $argsList += "/resource:" + (Join-Path $cameraBuild $file) + "," + $file
 }
 foreach ($file in @("CameraSetup-x64.exe", "CameraSetup-x86.exe")) {
     $argsList += "/resource:" + (Join-Path $build $file) + "," + $file

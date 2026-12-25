@@ -1,8 +1,11 @@
 Unity Capture
-Source and binaries: https://github.com/schellingb/UnityCapture
+Source: https://github.com/schellingb/UnityCapture
 Copyright (c) 2018 Bernhard Schelling
 Based on UnityCam, copyright (c) 2016 MHD Yamen Saraiji
-The DLLs are unmodified upstream binaries. Installation uses the upstream
+The installer builds the x86 and x64 filters from Unity Capture revision
+3ed54c325e0ad71afcf4f246c07e5e17b3d7f2d2. The supported media types are
+ordered with 32-bit ARGB before 24-bit RGB so capture applications can choose
+alpha-capable output by default. Installation uses the upstream
 UnityCaptureName registration option.
 
 MIT License
