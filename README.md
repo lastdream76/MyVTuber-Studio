@@ -24,7 +24,7 @@
 
 ### Character
 
-The studio includes the generated chibi and the original drawn model. Choose **Chibi** or **Drawn** in the model selector. The mouth is closed on the left and open on the right.
+The studio includes the generated chibi and the original drawn model. Choose **Chibi** or **Drawn** in the model selector, or use **Add model…** to save multiple custom image pairs and switch between them. Both built-in models have transparent backgrounds. Custom art or photos also render with transparency when their PNGs contain an alpha channel; prepare transparent RGBA PNGs for a see-through background.
 
 | Idle | Talking |
 | :---: | :---: |

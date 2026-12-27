@@ -38,6 +38,20 @@ class WindowTests(unittest.TestCase):
                 self.assertEqual(window.model.currentText(), "Chibi")
                 self.assertEqual(settings["idle"], "assets/models/model3/idle.png")
                 self.assertEqual(settings["talking"], "assets/models/model3/talking.png")
+                self.assertTrue(window.add_model_pair(
+                    "First custom", "assets/models/model2/idle.png",
+                    "assets/models/model3/talking.png"))
+                self.assertTrue(window.add_model_pair(
+                    "Second custom", "assets/models/model3/idle.png",
+                    "assets/models/model2/talking.png"))
+                self.assertEqual(window.model.count(), 5)
+                self.assertEqual(window.model.currentText(), "Second custom")
+                window.model.setCurrentText("First custom")
+                self.assertEqual(settings["idle"], "assets/models/model2/idle.png")
+                self.assertEqual(settings["talking"], "assets/models/model3/talking.png")
+                self.assertEqual([m["name"] for m in settings["custom_models"]],
+                                 ["First custom", "Second custom"])
+                self.assertEqual(DEFAULTS["custom_models"], [])
                 window.model.setCurrentText("Drawn")
                 self.assertEqual(settings["idle"], "assets/models/model2/idle.png")
                 window.model.setCurrentText("Chibi")

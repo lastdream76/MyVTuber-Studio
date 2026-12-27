@@ -1,6 +1,7 @@
 {
   "idle": "assets/models/model3/idle.png",
   "talking": "assets/models/model3/talking.png",
+  "custom_models": [],
   "microphone": "",
   "mic_enabled": true,
   "gain": 1.0,

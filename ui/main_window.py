@@ -4,13 +4,13 @@ import numpy as np
 from PySide6.QtCore import QTimer, Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox, QDoubleSpinBox,
-    QFileDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QMainWindow,
+    QFileDialog, QFormLayout, QGridLayout, QHBoxLayout, QInputDialog, QLabel, QMainWindow,
     QMessageBox, QPushButton, QScrollArea, QStackedWidget, QVBoxLayout, QWidget)
 
 from core.animation import Animator, load_png
 from core.audio_detector import AudioDetector
 from core.render_worker import RenderWorker
-from core.settings import MODELS, asset_path, save_settings
+from core.settings import MODELS, asset_path, normalize_custom_models, save_settings
 from core.update_checker import UpdateChecker
 from core.version import REPOSITORY, VERSION
 from core.virtual_camera import FrameStore, TransparentOutput, VirtualCamera
@@ -39,6 +39,7 @@ class MainWindow(QMainWindow):
     def __init__(self, root: Path, settings, settings_path=None):
         super().__init__()
         self.root, self.s = root, settings
+        self.s["custom_models"] = normalize_custom_models(self.s.get("custom_models", []))
         self.settings_path = settings_path or root / "settings.json"
         self.setWindowTitle("MyVTuber Studio")
         self.resize(1150, 760)
@@ -83,12 +84,14 @@ class MainWindow(QMainWindow):
         header.addStretch()
         header.addWidget(QLabel("VTuber model"))
         self.model = QComboBox()
-        self.model.addItems([*MODELS, "Custom"])
-        self.model.model().item(len(MODELS)).setEnabled(False)
+        self.refresh_model_choices()
         self.sync_model()
         self.model.setToolTip("Choose the built-in character or load your own PNG pair.")
         self.model.currentTextChanged.connect(self.change_model)
         header.addWidget(self.model)
+        add_model = QPushButton("Add model…")
+        add_model.clicked.connect(self.add_model_dialog)
+        header.addWidget(add_model)
         layout.addLayout(header)
         body = QHBoxLayout()
         self.view = CharacterView()
@@ -309,18 +312,77 @@ class MainWindow(QMainWindow):
         else:
             self.s.update(old)
 
+    def model_pairs(self):
+        pairs = dict(MODELS)
+        for model in self.s.get("custom_models", []):
+            if isinstance(model, dict) and all(
+                    isinstance(model.get(key), str) for key in ("name", "idle", "talking")):
+                pairs[model["name"]] = (model["idle"], model["talking"])
+        return pairs
+
+    def refresh_model_choices(self):
+        self.model.blockSignals(True)
+        self.model.clear()
+        self.model.addItems([*self.model_pairs(), "Custom"])
+        self.model.model().item(self.model.count() - 1).setEnabled(False)
+        self.model.blockSignals(False)
+
+    def add_model_dialog(self):
+        name, accepted = QInputDialog.getText(
+            self, "Add VTuber model", "Model name:")
+        if not accepted:
+            return
+        selected = {}
+        for key in ("idle", "talking"):
+            filename, _ = QFileDialog.getOpenFileName(
+                self, "Choose " + key + " PNG", str(self.root), "PNG images (*.png)")
+            if not filename:
+                return
+            selected[key] = filename
+        self.add_model_pair(name, selected["idle"], selected["talking"])
+
+    def add_model_pair(self, name, idle, talking):
+        name = name.strip()
+        if not name or name.casefold() in {key.casefold() for key in self.model_pairs()} | {"custom"}:
+            QMessageBox.warning(
+                self, "Add VTuber model", "Enter a unique name for this model.")
+            return False
+        try:
+            layers = {
+                "idle": load_png(asset_path(self.root, idle)),
+                "talking": load_png(asset_path(self.root, talking)),
+            }
+            if layers["idle"].shape != layers["talking"].shape:
+                raise ValueError("Idle and talking PNGs must have the same dimensions.")
+        except (ValueError, OSError) as exc:
+            QMessageBox.warning(self, "Character images", str(exc))
+            return False
+        models = self.s.setdefault("custom_models", [])
+        models.append({"name": name, "idle": idle, "talking": talking})
+        self.s["idle"], self.s["talking"] = idle, talking
+        self.renderer.set_layers(layers)
+        self.refresh_model_choices()
+        self.sync_model()
+        for button, key in self.file_buttons.items():
+            if key in ("idle", "talking"):
+                button.setText(Path(self.s[key]).name)
+                button.setToolTip(self.s[key])
+        self.changed()
+        return True
+
     def sync_model(self):
         pair = (self.s["idle"], self.s["talking"])
-        name = next((name for name, paths in MODELS.items() if paths == pair), "Custom")
+        name = next((name for name, paths in self.model_pairs().items() if paths == pair), "Custom")
         self.model.blockSignals(True)
         self.model.setCurrentText(name)
         self.model.blockSignals(False)
 
     def change_model(self, name):
-        if name not in MODELS:
+        pairs = self.model_pairs()
+        if name not in pairs:
             return
         old = (self.s["idle"], self.s["talking"])
-        self.s["idle"], self.s["talking"] = MODELS[name]
+        self.s["idle"], self.s["talking"] = pairs[name]
         if not self.load_layers():
             self.s["idle"], self.s["talking"] = old
             self.sync_model()

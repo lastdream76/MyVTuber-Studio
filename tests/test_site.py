@@ -85,22 +85,22 @@ class SiteTests(unittest.TestCase):
         content = (SITE / "models.html").read_text(encoding="utf-8")
         script = (SITE / "language.js").read_text(encoding="utf-8")
         for requirement in (
-            "Make your own", "Draw two expressions", "Line up both canvases",
-            "Load your model", "Set up your voice and camera", "800 × 800",
-            "8-bit", "Load VTuber pair", "Voice threshold",
+            "Make your own", "Prepare two images", "Line up both canvases",
+            "Add your model", "Set up your voice and camera", "800 × 800",
+            "8-bit", "Add as many models as you like", "Voice threshold",
         ):
             self.assertIn(requirement, content)
         for requirement in ("select your mic and adjust", "выбери микрофон и настрой"):
             self.assertIn(requirement, script)
         for requirement in (
-            "Нарисуй два состояния", "Совмести холсты", "800 × 800",
-            "8-бит", "одинаковые", "Загрузи модель",
+            "Подготовь два изображения", "Совмести холсты", "800 × 800",
+            "8-бит", "одинаковые", "Добавь свою модель",
             "Настрой голос и камеру", "Video Format to ARGB",
         ):
             self.assertIn(requirement, script)
         self.assertIn("Video Format to ARGB", content)
         self.assertIn("Форматы Any и RGB24", script)
-        for requirement in ("Make your own", "Draw two expressions", "Load your model"):
+        for requirement in ("Make your own", "Prepare two images", "Add your model"):
             self.assertIn(requirement, content)
 
     def test_bilingual_pages_have_complete_translations_and_toggle(self):
